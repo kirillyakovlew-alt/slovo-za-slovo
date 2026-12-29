@@ -40,6 +40,9 @@ main{min-height:0;overflow:hidden}.screen.active{min-height:0;overflow:hidden}.l
 @media(max-width:360px){.letters{width:min(66vw,min(38vh,245px));height:min(66vw,min(38vh,245px))}.letter{font-size:22px}}
 
 
+
+/* Увеличиваем только буквы внутри круга в 1,5 раза; размеры круга не меняем. */
+#gameScreen .letter{font-size:clamp(33px,9vw,42px)}
 /* Новая компоновка: монеты справа, больше места и крупнее клетки кроссворда. */
 .top{justify-content:flex-end}
 .coin-pill{margin-left:auto}
