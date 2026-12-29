@@ -30,6 +30,15 @@ main{min-height:0;overflow:hidden}.screen.active{min-height:0;overflow:hidden}.l
 .shuffle{padding:4px 8px;color:#a43eaa}.actions{margin-top:3px;gap:6px}.action{padding:9px 5px;border-radius:12px;font-size:12px}.action.primary{background:linear-gradient(135deg,#ff6eae,#8a63ed);box-shadow:0 5px 12px #a66ce655}.action.hint{background:linear-gradient(135deg,#fff0a8,#ffd36e);color:#80510b}.bottom{margin-top:6px;gap:6px}.bottom button{padding:7px 11px;background:linear-gradient(135deg,#fff,#f2eaff);font-size:11px}.footer-note{margin:4px 0 0;font-size:9px}.ad-slot{display:none!important}
 @media(max-height:700px){.top{padding:4px 2px}.brand-icon{width:35px;height:35px}.level-head{margin:1px 2px 4px}.level-title{font-size:18px}.progress-track{margin-bottom:5px}.game-card{padding:7px 8px}.slots{max-height:27%}.letters{width:min(68vw, min(39vh, 250px));height:min(68vw, min(39vh, 250px))}.letter{width:42px;height:42px}.bottom button{padding:6px 9px}}
 @media(max-width:360px){.app{padding-left:8px;padding-right:8px}.game-card{padding:7px}.cell{width:clamp(15px,4.7vw,20px)}.letters{width:min(72vw, min(41vh,260px));height:min(72vw,min(41vh,260px))}}
+
+/* Larger readable letters with a slightly smaller wheel. */
+.letters{width:min(70vw,min(41vh,270px));height:min(70vw,min(41vh,270px))}
+.letter{font-size:clamp(22px,6vw,28px)}
+.cell{font-size:clamp(12px,3.5vw,16px)}
+.entry-letter{font-size:16px}
+@media(max-height:700px){.letters{width:min(64vw,min(36vh,230px));height:min(64vw,min(36vh,230px))}.letter{font-size:clamp(21px,5.8vw,26px)}}
+@media(max-width:360px){.letters{width:min(66vw,min(38vh,245px));height:min(66vw,min(38vh,245px))}.letter{font-size:22px}}
+
 </style>
 </head>
 <body>
