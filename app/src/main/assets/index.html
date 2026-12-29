@@ -135,12 +135,30 @@ function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.fl
 function makeCrossword(words){
  const placed=[], grid=new Map();
  const key=(x,y)=>x+','+y;
- function canPlace(word,x,y,dir){let crosses=0;for(let i=0;i<word.length;i++){const px=x+(dir==='h'?i:0),py=y+(dir==='v'?i:0),ch=word[i],at=grid.get(key(px,py));if(at&&at.ch!==ch)return null;if(at)crosses++;else{const side=dir==='h'?[[px,py-1],[px,py+1]]:[[px-1,py],[px+1,py]];if(side.some(([sx,sy])=>grid.has(key(sx,sy))))return null;}}
- const bx=x-(dir==='h'?1:0),by=y-(dir==='v'?1:0),ex=x+(dir==='h'?word.length:0),ey=y+(dir==='v'?word.length:0);if(grid.has(key(bx,by))||grid.has(key(ex,ey)))return null;return crosses;}
+ function canPlace(word,x,y,dir){let crosses=0;for(let i=0;i<word.length;i++){const px=x+(dir==='h'?i:0),py=y+(dir==='v'?i:0),ch=word[i],at=grid.get(key(px,py));if(at&&at.ch!==ch)return null;if(at)crosses++;}return crosses;}
  function put(word,x,y,dir){for(let i=0;i<word.length;i++){const px=x+(dir==='h'?i:0),py=y+(dir==='v'?i:0);grid.set(key(px,py),{ch:word[i]});}placed.push({word,x,y,dir});}
  const sorted=[...words].sort((a,b)=>b.length-a.length);if(!sorted.length)return {placed,grid,minX:0,minY:0,maxX:0,maxY:0};put(sorted[0],-Math.floor(sorted[0].length/2),0,'h');
- for(const word of sorted.slice(1)){let best=null;for(const p of placed){for(let i=0;i<word.length;i++)for(let j=0;j<p.word.length;j++){if(word[i]!==p.word[j])continue;const x=p.x+(p.dir==='h'?j:0)-(p.dir==='v'?i:0),y=p.y+(p.dir==='v'?j:0)-(p.dir==='h'?i:0),dir=p.dir==='h'?'v':'h';const crosses=canPlace(word,x,y,dir);if(crosses===null||!crosses)continue;const xs=[...grid.keys()].map(k=>+k.split(',')[0]),ys=[...grid.keys()].map(k=>+k.split(',')[1]);const minX=Math.min(...xs,x),maxX=Math.max(...xs,x+(dir==='h'?word.length-1:0)),minY=Math.min(...ys,y),maxY=Math.max(...ys,y+(dir==='v'?word.length-1:0));const area=(maxX-minX+1)*(maxY-minY+1),score=crosses*100-area; if(!best||score>best.score)best={word,x,y,dir,score};}}
- if(best)put(word,best.x,best.y,best.dir);else{let y=placed.reduce((m,p)=>Math.max(m,p.y+(p.dir==='v'?p.word.length:1)+1),0);let x=-Math.floor(word.length/2);while(canPlace(word,x,y,'h')===null)y++;put(word,x,y,'h');}}
+ let pending=sorted.slice(1),progress=true;
+ while(pending.length&&progress){
+  progress=false;const remaining=[];
+  for(const word of pending){
+   let best=null;
+   for(const p of placed){
+    for(let i=0;i<word.length;i++)for(let j=0;j<p.word.length;j++){
+     if(word[i]!==p.word[j])continue;
+     const x=p.x+(p.dir==='h'?j:0)-(p.dir==='v'?i:0),y=p.y+(p.dir==='v'?j:0)-(p.dir==='h'?i:0),dir=p.dir==='h'?'v':'h';
+     const crosses=canPlace(word,x,y,dir);if(crosses===null||crosses===0)continue;
+     const xs=[...grid.keys()].map(k=>+k.split(',')[0]),ys=[...grid.keys()].map(k=>+k.split(',')[1]);
+     const minX=Math.min(...xs,x),maxX=Math.max(...xs,x+(dir==='h'?word.length-1:0)),minY=Math.min(...ys,y),maxY=Math.max(...ys,y+(dir==='v'?word.length-1:0));
+     const area=(maxX-minX+1)*(maxY-minY+1),score=crosses*100-area;
+     if(!best||score>best.score)best={word,x,y,dir,score};
+    }
+   }
+   if(best){put(word,best.x,best.y,best.dir);progress=true;}else remaining.push(word);
+  }
+  pending=remaining;
+ }
+ if(pending.length)console.warn('Could not connect crossword words:',pending);
  const xs=[...grid.keys()].map(k=>+k.split(',')[0]),ys=[...grid.keys()].map(k=>+k.split(',')[1]);return {placed,grid,minX:Math.min(...xs),minY:Math.min(...ys),maxX:Math.max(...xs),maxY:Math.max(...ys)};
 }
 function render(){const [base,words]=levelData();$('levelTitle').textContent='Уровень '+(state.level+1);$('chapterLabel').textContent='Глава '+(chapterFor(state.level)+1)+' · '+CHAPTERS[chapterFor(state.level)];$('difficulty').textContent=DIFF[Math.min(4,Math.floor(state.level/10))];const done=solvedList().length;$('progressText').textContent=`${done} / ${words.length} слов`;$('progressFill').style.width=(done/words.length*100)+'%';
