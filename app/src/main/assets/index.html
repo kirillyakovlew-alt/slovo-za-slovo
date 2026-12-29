@@ -79,13 +79,13 @@ main{min-height:0;overflow:hidden}.screen.active{min-height:0;overflow:hidden}.l
 .menu-progress{font-size:12px;color:var(--muted);margin-top:4px}
 #mapScreen{overflow-y:auto!important;overscroll-behavior:contain;position:relative!important;isolation:isolate;flex:1 1 0;min-height:0;background:#b8d7df!important;padding:0 12px 14px;border-radius:22px}#mapScreen>.map-bg-image{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:100%!important;object-fit:cover!important;object-position:center top!important;display:block!important;z-index:0!important;pointer-events:none!important;border-radius:22px}#mapScreen>:not(.map-bg-image){position:relative;z-index:1}
 #mapScreen .map-title,#mapScreen .map-sub{position:relative;text-shadow:0 1px 8px rgba(255,255,255,.8)}
-#mapScreen .chapter{background:rgba(255,255,255,.72);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border:1px solid rgba(255,255,255,.82);border-radius:19px;padding:12px;margin-bottom:13px;box-shadow:0 7px 22px rgba(48,66,52,.09)}
+#mapScreen .chapter{background:rgba(255,255,255,.14);backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid rgba(255,255,255,.38);border-radius:19px;padding:12px;margin-bottom:13px;box-shadow:0 7px 22px rgba(48,66,52,.07)}
 #mapScreen .chapter-head{margin-bottom:9px}
-#mapScreen .level-btn{background:rgba(255,255,255,.88);border-color:rgba(255,255,255,.9)}
+#mapScreen .level-btn{background:rgba(255,255,255,.28);border-color:rgba(255,255,255,.48);box-shadow:0 3px 9px rgba(48,66,52,.06)}
 #mapScreen .level-btn.done{background:rgba(229,247,239,.94)}
 #mapScreen .level-btn.current{background:linear-gradient(145deg,#8b79e8,#6956ce)}
-#mapScreen .level-btn.locked{background:rgba(241,239,245,.86)}
-#mapScreen .chapter-hidden{background:rgba(248,246,255,.76);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border-color:rgba(255,255,255,.9)}
+#mapScreen .level-btn.locked{background:rgba(241,239,245,.22);border-color:rgba(255,255,255,.3)}
+#mapScreen .chapter-hidden{background:rgba(248,246,255,.16);backdrop-filter:none;-webkit-backdrop-filter:none;border-color:rgba(255,255,255,.4)}
 
 /* Верхняя строка игрового экрана: глава и уровень слева, монеты справа. */
 .top{justify-content:space-between;gap:8px}.game-level-head{display:none;flex:1;min-width:0;align-items:center;margin:0;padding:0 2px}.top.game-active .game-level-head{display:flex}.top.game-active{justify-content:space-between}.top.game-active .coin-pill{margin-left:auto;flex:0 0 auto}.game-level-head .eyebrow{font-size:10px;letter-spacing:1px;line-height:1.1}.game-level-head .level-title{font-size:19px;line-height:1.1;margin-top:3px;white-space:nowrap}#gameScreen .level-head{display:none}
