@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#f7f3ff"><meta name="description" content="Слово за словом — уютная словесная головоломка на русском языке. 50 уровней, подсказки и игра без интернета.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Слово за словом</title>
+<style>
+:root{--ink:#25233a;--muted:#88859d;--purple:#7663d8;--purple2:#9b88f2;--lav:#eee9ff;--mint:#dff6ed;--gold:#f4c86a;--paper:#fff;--bg:#f7f5fc;--line:#eeeaf6;--shadow:0 12px 34px rgba(61,48,111,.10)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif}body{min-height:100dvh;background:radial-gradient(circle at 10% 0%,#eee9ff 0,transparent 34%),radial-gradient(circle at 100% 40%,#e6f5ef 0,transparent 26%),var(--bg)}button{font:inherit;border:0;cursor:pointer;color:inherit}button:focus-visible{outline:3px solid #b4a5ff;outline-offset:3px}.app{max-width:520px;margin:auto;min-height:100dvh;padding:env(safe-area-inset-top) 18px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column}.top{display:flex;align-items:center;justify-content:space-between;padding:16px 2px 12px}.brand{display:flex;align-items:center;gap:10px}.brand-icon{width:42px;height:42px;border-radius:15px;background:linear-gradient(145deg,#8e7be9,#6551c8);display:grid;place-items:center;color:white;font-weight:900;font-size:24px;box-shadow:0 7px 16px #8e7be94d;transform:rotate(-4deg)}.brand-name{font-size:17px;font-weight:850;letter-spacing:-.5px}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:1px}.coin-pill{display:flex;align-items:center;gap:7px;background:#fff;padding:9px 13px;border-radius:18px;box-shadow:0 5px 16px #41376b0c;font-weight:800;font-size:14px}.coin{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#ffe39a,#edb94e);font-size:12px;color:#8a5d0b;box-shadow:inset 0 1px 2px #fff8}
+main{flex:1;display:flex;flex-direction:column}.level-head{display:flex;align-items:center;justify-content:space-between;margin:9px 2px 13px}.eyebrow{font-size:10px;font-weight:800;color:var(--purple);letter-spacing:1.6px;text-transform:uppercase}.level-title{font-size:23px;font-weight:900;letter-spacing:-.8px;margin-top:3px}.progress-text{font-size:12px;color:var(--muted);font-weight:700}.progress-track{height:7px;border-radius:10px;background:#e9e5f2;overflow:hidden;margin:0 2px 18px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#8975e8,#b0a0ff);border-radius:10px;transition:width .35s ease}
+.game-card{background:rgba(255,255,255,.91);border:1px solid #fff;border-radius:26px;padding:18px 15px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden}.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.card-label{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase}.level-tag{font-size:11px;font-weight:800;background:#f0edfa;color:#7866c8;padding:6px 10px;border-radius:12px}.slots{display:flex;flex-direction:column;gap:9px;min-height:112px;align-content:flex-start}.slot-row{display:flex;justify-content:center;gap:5px;flex-wrap:nowrap}.cell{width:clamp(24px,7vw,34px);height:36px;border-radius:9px;background:#f4f2f9;border:1px solid #ebe7f4;display:grid;place-items:center;font-size:15px;font-weight:850;color:#4c456d;transition:all .22s}.cell.filled{background:var(--mint);border-color:#c7ebdd;color:#267c5d;animation:pop .24s ease}.cell.hinted{background:#fff4d8;border-color:#f3d99b;color:#9a6a12}.empty-note{text-align:center;color:#aaa5b9;font-size:12px;padding:27px 0}.word-entry{margin:15px auto 5px;min-height:43px;display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}.entry-letter{width:31px;height:37px;border-radius:10px;background:#eeeaff;color:#6654c4;display:grid;place-items:center;font-size:17px;font-weight:900;box-shadow:inset 0 -2px 0 #ddd4ff;animation:pop .16s ease}.entry-placeholder{font-size:12px;color:#aaa5b9}.divider{height:1px;background:var(--line);margin:15px 0 14px}.wheel-wrap{display:flex;justify-content:center;align-items:center;padding:3px 0 7px}.letters{width:min(100%,310px);height:min(78vw,310px);min-height:250px;max-height:310px;position:relative;border-radius:50%;background:radial-gradient(circle,#fff 0 38%,#f5f1ff 39% 40%,transparent 41%);border:1px solid #eee9fa;touch-action:none;user-select:none}.letter{position:absolute!important;left:50%;top:50%;width:clamp(48px,14vw,60px);height:clamp(48px,14vw,60px);transform:translate(-50%,-50%);border-radius:50%;background:linear-gradient(155deg,#fff,#f4f1ff);border:1px solid #e8e2fa;box-shadow:0 5px 0 #e5def7,0 8px 13px #5e4a9c0d;color:#51447f;font-size:24px;font-weight:900;transition:transform .12s,opacity .15s}.letter:active{box-shadow:0 2px 0 #e5def7}.letter.used{opacity:.38;transform:translate(-50%,-50%) scale(.92);box-shadow:none}.letter:disabled{cursor:default}.actions{display:flex;gap:9px;margin-top:13px}.action{flex:1;border-radius:15px;padding:13px 8px;font-size:13px;font-weight:800;background:#f2eff9;color:#77718c}.action.primary{background:linear-gradient(135deg,#8875e7,#6d59ce);color:#fff;box-shadow:0 7px 15px #7866d333}.action.hint{background:#fff5dc;color:#9b711f}.action:active{transform:scale(.98)}.action:disabled{opacity:.4}.shuffle{background:none;color:#8c83a5;font-size:11px;font-weight:750;padding:8px 10px;margin:0 auto;display:block}.bottom{display:flex;justify-content:center;gap:9px;margin-top:17px}.bottom button{background:#fff;border:1px solid #efebf6;border-radius:15px;padding:10px 15px;color:#79738e;font-size:12px;font-weight:800;box-shadow:0 4px 14px #47376b0a}.bottom button span{margin-right:5px}
+.screen{display:none}.screen.active{display:flex;flex-direction:column;flex:1}.map-title{font-size:25px;font-weight:900;letter-spacing:-.8px;margin:18px 2px 5px}.map-sub{font-size:13px;color:var(--muted);margin:0 2px 18px}.chapter{margin-bottom:18px}.chapter-head{display:flex;align-items:center;justify-content:space-between;margin:0 3px 10px}.chapter-name{font-size:13px;font-weight:850}.chapter-caption{font-size:11px;color:var(--muted)}.level-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.level-btn{aspect-ratio:1;border-radius:16px;background:#fff;border:1px solid #eeeaf5;box-shadow:0 4px 12px #44346b0a;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;font-size:15px;font-weight:900;color:#6d6389;position:relative}.level-btn small{font-size:8px;color:#aaa4b8;font-weight:700}.level-btn.done{background:#e5f7ef;border-color:#d2efe2;color:#2c916b}.level-btn.current{background:linear-gradient(145deg,#8b79e8,#6956ce);color:white;box-shadow:0 7px 15px #7967d64d;border:0}.level-btn.current small{color:#e9e4ff}.level-btn.locked{background:#f1eff5;color:#c3bfcd;box-shadow:none}.level-btn.locked:after{content:'•';position:absolute;top:3px;right:7px;font-size:16px;color:#bcb5cb}
+.modal-backdrop{position:fixed;inset:0;background:#211b37a6;display:none;align-items:center;justify-content:center;padding:22px;z-index:10;backdrop-filter:blur(5px)}.modal-backdrop.show{display:flex;animation:fade .18s}.modal{background:#fff;border-radius:26px;padding:25px 22px;width:min(100%,360px);text-align:center;box-shadow:0 20px 60px #19112d4d;animation:rise .25s}.modal-emoji{font-size:42px;margin-bottom:8px}.modal h2{font-size:23px;margin:0 0 8px;letter-spacing:-.7px}.modal p{font-size:13px;color:var(--muted);line-height:1.55;margin:0 0 18px}.modal .action{width:100%;margin-top:8px}.secondary-link{background:none;color:#8c83a5;font-size:12px;font-weight:800;padding:13px}.toast{position:fixed;bottom:calc(26px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,20px);background:#2e2945;color:white;padding:11px 17px;border-radius:14px;font-size:12px;font-weight:750;box-shadow:0 10px 28px #201a3d44;opacity:0;pointer-events:none;transition:all .25s;z-index:20;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}.confetti i{position:absolute;width:7px;height:12px;border-radius:2px;top:-20px;animation:fall 1.5s linear forwards}.footer-note{text-align:center;color:#aaa5b7;font-size:10px;margin:15px 0 0;letter-spacing:.3px}.ad-slot{display:none;min-height:0;margin:14px 0 0;border:1px dashed #e5e0ef;border-radius:14px;background:#fff9;padding:8px;text-align:center;color:#aaa5b7;font-size:10px}.ad-slot.ad-enabled{display:block;min-height:54px}
+@keyframes pop{0%{transform:scale(.82)}70%{transform:scale(1.09)}100%{transform:scale(1)}}@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes rise{from{transform:translateY(14px);opacity:.6}to{transform:translateY(0);opacity:1}}@keyframes fall{to{transform:translateY(390px) rotate(300deg);opacity:0}}
+@media(max-width:360px){.app{padding-left:12px;padding-right:12px}.game-card{padding:15px 11px}.letters{gap:8px}.letter{border-radius:15px;font-size:21px}.cell{height:32px}.level-title{font-size:21px}}
+
+/* Bright, compact game layout: everything stays inside the phone viewport. */
+html,body{height:100%;overflow:hidden;background:#f5f0ff}
+body{height:100dvh;min-height:0;background:radial-gradient(circle at 15% 5%,#ffe0f1 0,transparent 32%),radial-gradient(circle at 90% 28%,#d8fff0 0,transparent 30%),linear-gradient(145deg,#f1eaff,#fff7e9 55%,#e6f7ff)}
+.app{height:100dvh;min-height:0;padding:env(safe-area-inset-top) 12px calc(7px + env(safe-area-inset-bottom));overflow:hidden}
+.top{flex:0 0 auto;padding:7px 2px 6px}.brand-icon{background:linear-gradient(145deg,#ff70b7,#8c65f5);box-shadow:0 6px 15px #b76be855}.coin-pill{background:linear-gradient(135deg,#fff8d7,#ffe6a0)}
+main{min-height:0;overflow:hidden}.screen.active{min-height:0;overflow:hidden}.level-head{margin:3px 2px 6px}.level-title{font-size:20px}.progress-track{margin-bottom:8px;height:6px}
+.game-card{min-height:0;flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding:10px 10px 9px;border-radius:23px;background:linear-gradient(155deg,#fff 0%,#fffaff 48%,#f2faff 100%);border:1px solid #fff;box-shadow:0 10px 28px #7754c52b}
+.card-top{margin-bottom:4px}.slots{min-height:0;max-height:31%;overflow:hidden;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-auto-rows:min-content;justify-content:center;align-content:center;gap:3px 2px;padding:2px 0}
+.slot-row{display:flex;justify-content:center;gap:2px;grid-column:1/-1}.cell{width:clamp(16px,5vw,25px);height:clamp(19px,5.2vw,27px);border-radius:6px;font-size:clamp(10px,3vw,13px);background:#eeeaff;border-color:#ded4ff;color:#5846a5}.cell.filled{background:linear-gradient(145deg,#c9ffe8,#8de8c2);border-color:#6bd9a7;color:#126b4b}
+.word-entry{margin:3px auto;min-height:29px;gap:3px}.entry-letter{width:25px;height:29px;font-size:14px;border-radius:8px;background:linear-gradient(145deg,#ffe1f1,#e4dcff);color:#7744b5}.divider{display:none}.wheel-wrap{padding:0;flex:0 1 auto;min-height:0}.letters{width:min(76vw, min(44vh, 290px));height:min(76vw, min(44vh, 290px));min-height:0;max-height:none;flex:0 0 auto;position:relative;isolation:isolate;border:0;background:radial-gradient(circle,#fff 0 57%,#f7eaff 58% 60%,#dcd0ff 61% 62%,transparent 63%);box-shadow:inset 0 0 25px #a78bfa25;overflow:visible}
+.letter{width:clamp(39px,11vw,53px);height:clamp(39px,11vw,53px);border-radius:50%;background:linear-gradient(145deg,#fff,#f5dcff);border:2px solid #fff;box-shadow:0 4px 0 #c7a9f2,0 7px 14px #8155c944;color:#6132a2;font-size:clamp(18px,5vw,23px);z-index:2}.letter.used{opacity:1;background:linear-gradient(145deg,#ff8fc8,#9c7bff);color:white;border-color:#fff;box-shadow:0 3px 0 #7652c7}
+.selection-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}.selection-lines polyline{fill:none;stroke:#ff69ad;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 3px #ad5ac966)}
+.shuffle{padding:4px 8px;color:#a43eaa}.actions{margin-top:3px;gap:6px}.action{padding:9px 5px;border-radius:12px;font-size:12px}.action.primary{background:linear-gradient(135deg,#ff6eae,#8a63ed);box-shadow:0 5px 12px #a66ce655}.action.hint{background:linear-gradient(135deg,#fff0a8,#ffd36e);color:#80510b}.bottom{margin-top:6px;gap:6px}.bottom button{padding:7px 11px;background:linear-gradient(135deg,#fff,#f2eaff);font-size:11px}.footer-note{margin:4px 0 0;font-size:9px}.ad-slot{display:none!important}
+@media(max-height:700px){.top{padding:4px 2px}.brand-icon{width:35px;height:35px}.level-head{margin:1px 2px 4px}.level-title{font-size:18px}.progress-track{margin-bottom:5px}.game-card{padding:7px 8px}.slots{max-height:27%}.letters{width:min(68vw, min(39vh, 250px));height:min(68vw, min(39vh, 250px))}.letter{width:42px;height:42px}.bottom button{padding:6px 9px}}
+@media(max-width:360px){.app{padding-left:8px;padding-right:8px}.game-card{padding:7px}.cell{width:clamp(15px,4.7vw,20px)}.letters{width:min(72vw, min(41vh,260px));height:min(72vw,min(41vh,260px))}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="brand-icon">С</div><div><div class="brand-name">Слово за словом</div><div class="brand-sub">игра для ума</div></div></div>
+ <div class="coin-pill"><span class="coin">★</span><span id="coins">100</span></div>
+</header>
+<main>
+<section id="gameScreen" class="screen active">
+ <div class="level-head"><div><div class="eyebrow" id="chapterLabel">Глава 1 · Начало</div><div class="level-title" id="levelTitle">Уровень 1</div></div><div class="progress-text" id="progressText">0 / 5 слов</div></div>
+ <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+ <div class="game-card">
+  <div class="card-top"><div class="card-label">Найди все слова</div><div class="level-tag" id="difficulty">Разминка</div></div>
+  <div class="slots" id="slots"></div>
+  <div class="word-entry" id="entry"><span class="entry-placeholder">Нажимай на буквы ниже</span></div>
+  <div class="divider"></div>
+  <div class="wheel-wrap"><div class="letters" id="letters"></div></div>
+  <button class="shuffle" id="shuffleBtn">↻ Перемешать буквы</button>
+  <div class="actions"><button class="action" id="clearBtn">Очистить</button><button class="action primary" id="submitBtn">Проверить</button><button class="action hint" id="hintBtn">★ Подсказка</button></div>
+  <div class="confetti" id="confetti"></div>
+ </div>
+ <div class="bottom"><button id="mapBtn"><span>▦</span>Все уровни</button><button id="restartBtn"><span>↻</span>Заново</button></div>
+ <div class="ad-slot" id="adSlot" aria-label="Рекламный блок"></div>
+ <div class="footer-note">50 уровней · офлайн-режим</div>
+</section>
+<section id="mapScreen" class="screen">
+ <div class="map-title">Твоя карта слов</div><p class="map-sub">Открывай уровни и пополняй коллекцию побед.</p>
+ <div id="chapters"></div>
+ <div class="bottom"><button id="backBtn">← Вернуться к игре</button></div>
+</section>
+</main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const LEVELS = [
+['КОРАБЛИК',['кобра','кора','лик','лоб','рак']],
+['РОМАШКА',['марка','рама','шар','кома','мак']],
+['ТЕЛЕФОН',['фен','тело','лето','тон','лен','тлен']],
+['КАЛЕНДАРЬ',['арена','кран','день','дар','лен']],
+['ПОДАРОК',['пора','кора','дар','код','парк','рок']],
+['МОЛОКО',['ком','кол','лом','око']],
+['СНЕГОВИК',['вино','сено','век','сок','кино']],
+['КАРТИНА',['карта','тина','рана','тара','рак']],
+['БИБЛИОТЕКА',['ток','блик','бита','тело','кот','белка','билет']],
+['ПИРОЖОК',['пир','рок','жир','порок']],
+['ВЕЛОСИПЕД',['вес','лес','село','пил','дело']],
+['ПУТЕШЕСТВИЕ',['туш','тест','свет','вес','сети']],
+['ЗВЕЗДОЧКА',['звезда','дочка','коза','чадо','доза']],
+['АКВАРИУМ',['мир','рак','мак','ум','рука']],
+['КОМПЬЮТЕР',['темп','ток','рот','порт','пот','ром']],
+['ПРАЗДНИК',['парк','дар','пир','знак','паз','рак']],
+['МУЗЫКАНТ',['музыка','танк','туман','знак','кума']],
+['АПЕЛЬСИН',['пена','лиса','сила','лен','плен']],
+['САМОЛЕТ',['стол','мел','лето','тело','метла']],
+['ВОДОПАД',['вода','повод','два','ода','под']],
+['КОЛЕСО',['село','лес','кол','око','осел']],
+['МАРМЕЛАД',['мама','рама','мел','дар','лад','мера','мед']],
+['БЕРЕЗА',['зебра','бра','бар','берез']],
+['ГРАФИТ',['тир','граф','гриф','фарт','игра']],
+['ФОНАРИК',['кора','нора','рак','икра','кран']],
+['КОНФЕТА',['тон','фен','кета','кофе','нота']],
+['ЧЕРЕПАХА',['пара','чара','репа','чех','прах']],
+['СНЕЖИНКА',['жена','сани','син','анис','киса']],
+['ПАРОВОЗ',['пора','пар','ров','воз','зов']],
+['КОМНАТА',['кома','нота','танк','том','кот','ток']],
+['КУКУРУЗА',['рука','кура','рак','ура']],
+['МЕДВЕДЬ',['медь','дед','мед']],
+['ОГУРЕЦ',['горец','горе','рог']],
+['ПЕЧЕНЬКА',['пень','печь','чека','пена','чек']],
+['КАРАНДАШ',['рана','дар','шар','наша','арка']],
+['ЛАБОРАТОРИЯ',['работа','робот','тара','лоб','тор','рот','борт']],
+['ЭЛЕКТРИЧКА',['речка','чека','река','тир','кит']],
+['ПЛАНЕТА',['плата','пена','лента','лапа','план']],
+['МЕТЕЛЬ',['мель','мел','ель','лет']],
+['КОРОЛЕВА',['корова','кора','лев','вол','ров','вор']],
+['ПЕРЧАТКА',['карта','парта','тара','рак','чета','репа']],
+['БАБОЧКА',['бочка','баба','бок','бак']],
+['СВЕЧЕНИЕ',['вес','чин','вече','свечи']],
+['ЗАВТРАК',['трава','тара','рак','акт','вар']],
+['КИНОТЕАТР',['театр','кино','тон','рот','кран','трон','кит']],
+['ПЕРЕМЕНА',['мера','пена','репа']],
+['СОБАКА',['бок','оса','сок','коса','бас']],
+['ЧЕМОДАН',['демон','дома','мода','дно','мед','чадо']],
+['РАДУГА',['дуга','дар','удар','руда','град','друг']],
+['МАГАЗИН',['зима','маг','газ','гимн','низ','миг']]
+];
+const CHAPTERS=['Первые шаги','Разминка для ума','Словесный мастер','Испытание букв','Мастер слова'];
+const DIFF=['Разминка','Легко','Средне','Сложнее','Эксперт'];
+const $=id=>document.getElementById(id);
+let state={level:0,coins:100,solved:{},unlocked:0};
+try{const saved=JSON.parse(localStorage.getItem('slovo-save-v1')||'null');if(saved)state={...state,...saved};}catch(e){}
+let selected=[],letterOrder=[],toastTimer;
+const normalize=s=>s.toLocaleLowerCase('ru-RU').replaceAll('ё','е');
+function save(){localStorage.setItem('slovo-save-v1',JSON.stringify(state));}
+function solvedList(i=state.level){return state.solved[i]||[];}
+function levelData(){return LEVELS[state.level];}
+function chapterFor(i){return Math.floor(i/10);}
+function updateCoins(){$('coins').textContent=state.coins;}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1900);}
+function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
+function makeCrossword(words){
+ const placed=[], grid=new Map();
+ const key=(x,y)=>x+','+y;
+ function canPlace(word,x,y,dir){let crosses=0;for(let i=0;i<word.length;i++){const px=x+(dir==='h'?i:0),py=y+(dir==='v'?i:0),ch=word[i],at=grid.get(key(px,py));if(at&&at.ch!==ch)return null;if(at)crosses++;else{const side=dir==='h'?[[px,py-1],[px,py+1]]:[[px-1,py],[px+1,py]];if(side.some(([sx,sy])=>grid.has(key(sx,sy))))return null;}}
+ const bx=x-(dir==='h'?1:0),by=y-(dir==='v'?1:0),ex=x+(dir==='h'?word.length:0),ey=y+(dir==='v'?word.length:0);if(grid.has(key(bx,by))||grid.has(key(ex,ey)))return null;return crosses;}
+ function put(word,x,y,dir){for(let i=0;i<word.length;i++){const px=x+(dir==='h'?i:0),py=y+(dir==='v'?i:0);grid.set(key(px,py),{ch:word[i]});}placed.push({word,x,y,dir});}
+ const sorted=[...words].sort((a,b)=>b.length-a.length);if(!sorted.length)return {placed,grid,minX:0,minY:0,maxX:0,maxY:0};put(sorted[0],-Math.floor(sorted[0].length/2),0,'h');
+ for(const word of sorted.slice(1)){let best=null;for(const p of placed){for(let i=0;i<word.length;i++)for(let j=0;j<p.word.length;j++){if(word[i]!==p.word[j])continue;const x=p.x+(p.dir==='h'?j:0)-(p.dir==='v'?i:0),y=p.y+(p.dir==='v'?j:0)-(p.dir==='h'?i:0),dir=p.dir==='h'?'v':'h';const crosses=canPlace(word,x,y,dir);if(crosses===null||!crosses)continue;const xs=[...grid.keys()].map(k=>+k.split(',')[0]),ys=[...grid.keys()].map(k=>+k.split(',')[1]);const minX=Math.min(...xs,x),maxX=Math.max(...xs,x+(dir==='h'?word.length-1:0)),minY=Math.min(...ys,y),maxY=Math.max(...ys,y+(dir==='v'?word.length-1:0));const area=(maxX-minX+1)*(maxY-minY+1),score=crosses*100-area; if(!best||score>best.score)best={word,x,y,dir,score};}}
+ if(best)put(word,best.x,best.y,best.dir);else{let y=placed.reduce((m,p)=>Math.max(m,p.y+(p.dir==='v'?p.word.length:1)+1),0);let x=-Math.floor(word.length/2);while(canPlace(word,x,y,'h')===null)y++;put(word,x,y,'h');}}
+ const xs=[...grid.keys()].map(k=>+k.split(',')[0]),ys=[...grid.keys()].map(k=>+k.split(',')[1]);return {placed,grid,minX:Math.min(...xs),minY:Math.min(...ys),maxX:Math.max(...xs),maxY:Math.max(...ys)};
+}
+function render(){const [base,words]=levelData();$('levelTitle').textContent='Уровень '+(state.level+1);$('chapterLabel').textContent='Глава '+(chapterFor(state.level)+1)+' · '+CHAPTERS[chapterFor(state.level)];$('difficulty').textContent=DIFF[Math.min(4,Math.floor(state.level/10))];const done=solvedList().length;$('progressText').textContent=`${done} / ${words.length} слов`;$('progressFill').style.width=(done/words.length*100)+'%';
+ const slots=$('slots');slots.innerHTML='';const cw=makeCrossword(words),cols=cw.maxX-cw.minX+1,rows=cw.maxY-cw.minY+1;slots.style.display='grid';slots.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;slots.style.gridTemplateRows=`repeat(${rows},minmax(0,1fr))`;slots.style.aspectRatio=cols+'/'+rows;slots.style.maxWidth='100%';slots.style.width='min(100%, '+(cols*28)+'px)';slots.style.margin='0 auto';
+ const solved=new Set(solvedList());for(const [pos,info] of cw.grid){const [x,y]=pos.split(',').map(Number),c=document.createElement('div');c.className='cell';c.style.gridColumn=String(x-cw.minX+1);c.style.gridRow=String(y-cw.minY+1);c.style.width='100%';c.style.height='100%';c.style.minWidth='0';c.style.minHeight='0';const owners=cw.placed.filter(p=>p.word.includes(info.ch)&&((p.dir==='h'&&y===p.y&&x>=p.x&&x<p.x+p.word.length)||(p.dir==='v'&&x===p.x&&y>=p.y&&y<p.y+p.word.length)));const isDone=owners.some(p=>solved.has(p.word));c.classList.toggle('filled',isDone);c.textContent=isDone?info.ch.toLocaleUpperCase('ru-RU'):'';c.title=owners.map(p=>p.word.toLocaleUpperCase('ru-RU')).join(' · ');slots.append(c);}
+ if(!letterOrder.length)letterOrder=shuffle([...base]);renderLetters();renderEntry();updateCoins();$('hintBtn').disabled=done===words.length;$('submitBtn').disabled=done===words.length;
+}
+function chooseLetter(i){if(selected.includes(i)||selected.length>=12)return;selected.push(i);renderEntry();renderLetters();}
+let drawing=false,drawChanged=false,lastPointerIndex=-1,drawPathCount=0;
+function renderLetters(){const box=$('letters');box.innerHTML='<svg class=\"selection-lines\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\"><polyline id=\"selectionPath\" points=\"\"></polyline></svg>';const count=letterOrder.length,rect=box.getBoundingClientRect(),size=Math.min(rect.width||250,rect.height||250),radius=size*.365;letterOrder.forEach((ch,i)=>{const angle=(-Math.PI/2)+(2*Math.PI*i/count);const b=document.createElement('button');b.type='button';b.className='letter'+(selected.includes(i)?' used':'');b.textContent=ch;b.dataset.index=i;b.style.left=(50+Math.cos(angle)*radius/size*100)+'%';b.style.top=(50+Math.sin(angle)*radius/size*100)+'%';b.setAttribute('aria-label','Буква '+ch);b.addEventListener('pointerdown',e=>{e.preventDefault();drawing=true;drawChanged=true;drawPathCount=1;lastPointerIndex=i;drawPathCount++;chooseLetter(i);});b.addEventListener('click',e=>{if(e.detail===0)chooseLetter(i);});box.append(b);});updateSelectionLine();}
+function updateSelectionLine(){const path=$('selectionPath');if(!path)return;const n=letterOrder.length,r=36.5;const points=selected.map(i=>{const a=-Math.PI/2+2*Math.PI*i/n;return (50+Math.cos(a)*r)+','+(50+Math.sin(a)*r)});path.setAttribute('points',points.join(' '));}
+document.addEventListener('pointermove',e=>{if(!drawing)return;const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('.letter');if(el){const i=Number(el.dataset.index);if(i!==lastPointerIndex){lastPointerIndex=i;drawPathCount++;chooseLetter(i);}}});
+document.addEventListener('pointerup',()=>{if(drawing){drawing=false;lastPointerIndex=-1;if(drawChanged&&drawPathCount>1&&selected.length){submit();}drawChanged=false;drawPathCount=0;}});
+function renderEntry(){const box=$('entry');box.innerHTML='';if(!selected.length){const s=document.createElement('span');s.className='entry-placeholder';s.textContent='Нажимай на буквы ниже';box.append(s);return;}selected.forEach(i=>{const s=document.createElement('span');s.className='entry-letter';s.textContent=letterOrder[i];box.append(s);});}
+function clearEntry(){drawing=false;drawChanged=false;drawPathCount=0;selected=[];renderEntry();renderLetters();}
+function submit(){if(!selected.length){toast('Сначала выбери буквы');return;}const word=normalize(selected.map(i=>letterOrder[i]).join(''));const [base,words]=levelData();const found=words.find(w=>normalize(w)===word);if(!found){toast('Такого слова нет в этом уровне');clearEntry();return;}if(solvedList().includes(found)){toast('Это слово уже найдено');clearEntry();return;}state.solved[state.level]=[...solvedList(),found];state.coins+=5;clearEntry();save();render();if(solvedList().length===words.length){setTimeout(showWin,280);}else toast('Отлично! +5 монет');}
+function hint(){const words=levelData()[1],next=words.find(w=>!solvedList().includes(w));if(!next)return;if(state.coins<20){toast('Нужно 20 монет для подсказки');return;}state.coins-=20;state.solved[state.level]=[...solvedList(),next];save();render();if(solvedList().length===words.length)setTimeout(showWin,280);else toast('Открыто слово: '+next.toLocaleUpperCase('ru-RU'));}
+function showWin(){const conf=$('confetti');conf.innerHTML='';for(let i=0;i<24;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.animationDelay=Math.random()*.5+'s';p.style.background=['#8e7be9','#f4c86a','#75c9a5','#f39baf'][i%4];conf.append(p);}openModal(`<div class="modal-emoji">🎉</div><h2>Уровень пройден!</h2><p>Все слова найдены. Ты отлично справился!<br>В награду — ещё 20 монет.</p><button class="action primary" id="nextLevelBtn">${state.level===49?'На карту уровней':'Следующий уровень →'}</button><button class="secondary-link" id="stayBtn">Остаться здесь</button>`);state.coins+=20;state.unlocked=Math.max(state.unlocked,Math.min(49,state.level+1));save();updateCoins();$('nextLevelBtn').onclick=()=>{closeModal();if(state.level<49){state.level++;letterOrder=[];clearEntry();render();}else showMap();};$('stayBtn').onclick=closeModal;}
+function openModal(html){$('modal').innerHTML=html;$('modalBackdrop').classList.add('show');}
+function closeModal(){$('modalBackdrop').classList.remove('show');}
+function showMap(){clearEntry();$('gameScreen').classList.remove('active');$('mapScreen').classList.add('active');const wrap=$('chapters');wrap.innerHTML='';for(let c=0;c<5;c++){const section=document.createElement('div');section.className='chapter';const head=document.createElement('div');head.className='chapter-head';head.innerHTML=`<div class="chapter-name">${c+1}. ${CHAPTERS[c]}</div><div class="chapter-caption">${Math.max(0,Math.min(10,state.unlocked-c*10+1))} / 10 открыто</div>`;section.append(head);const grid=document.createElement('div');grid.className='level-grid';for(let j=0;j<10;j++){const n=c*10+j,done=(state.solved[n]||[]).length===LEVELS[n][1].length,unlocked=n<=state.unlocked;const b=document.createElement('button');b.className='level-btn'+(done?' done':(unlocked?'':' locked'))+(n===state.level?' current':'');b.innerHTML=`${done?'✓':unlocked?n+1:'🔒'}<small>${done?'готово':unlocked?'уровень':''}</small>`;b.disabled=!unlocked;b.onclick=()=>{state.level=n;letterOrder=[];save();$('mapScreen').classList.remove('active');$('gameScreen').classList.add('active');render();};grid.append(b);}section.append(grid);wrap.append(section);} }
+$('clearBtn').onclick=clearEntry;$('submitBtn').onclick=submit;$('hintBtn').onclick=hint;$('shuffleBtn').onclick=()=>{letterOrder=shuffle([...levelData()[0]]);clearEntry();renderLetters();};$('mapBtn').onclick=showMap;$('backBtn').onclick=()=>{$('mapScreen').classList.remove('active');$('gameScreen').classList.add('active');render();};$('restartBtn').onclick=()=>{openModal(`<div class="modal-emoji">↻</div><h2>Начать уровень заново?</h2><p>Все найденные слова на этом уровне будут сброшены.</p><button class="action primary" id="restartYes">Да, начать заново</button><button class="secondary-link" id="restartNo">Отмена</button>`);$('restartYes').onclick=()=>{state.solved[state.level]=[];save();closeModal();clearEntry();render();};$('restartNo').onclick=closeModal;};$('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))closeModal();});
+// Initial validation: every target must be constructible from its source letters.
+for(const [base,words] of LEVELS){const counts=s=>[...normalize(s)].reduce((m,c)=>(m[c]=(m[c]||0)+1,m),{});const b=counts(base);for(const w of words){const c=counts(w);if(Object.keys(c).some(k=>(c[k]||0)>(b[k]||0)))console.warn('Invalid level word',base,w);}}
+render();
+// Рекламная интеграция подготовлена заранее: подключение SDK и ID рекламных блоков добавляется здесь без изменения игровой механики.
+const AD_CONFIG={enabled:false,provider:null,appId:null,bannerUnitId:null,interstitialUnitId:null,showBanner:null,showInterstitial:null};
+function initAds(){const slot=$('adSlot');if(!AD_CONFIG.enabled||!AD_CONFIG.provider)return;slot.classList.add('ad-enabled');slot.textContent='';if(typeof AD_CONFIG.showBanner==='function')AD_CONFIG.showBanner(slot);}
+initAds();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
