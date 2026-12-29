@@ -78,12 +78,22 @@ main{min-height:0;overflow:hidden}.screen.active{min-height:0;overflow:hidden}.l
 .menu-action:active{transform:scale(.985)}
 .menu-progress{font-size:12px;color:var(--muted);margin-top:4px}
 #mapScreen{overflow-y:auto;overscroll-behavior:contain}
+
+/* Верхняя строка игрового экрана: глава и уровень слева, монеты справа. */
+.top{justify-content:space-between;gap:8px}.game-level-head{display:none;flex:1;min-width:0;align-items:center;margin:0;padding:0 2px}.top.game-active .game-level-head{display:flex}.top.game-active{justify-content:space-between}.top.game-active .coin-pill{margin-left:auto;flex:0 0 auto}.game-level-head .eyebrow{font-size:10px;letter-spacing:1px;line-height:1.1}.game-level-head .level-title{font-size:19px;line-height:1.1;margin-top:3px;white-space:nowrap}#gameScreen .level-head{display:none}
+/* Увеличенные и центрированные буквы кроссворда. */
+#gameScreen .cell{font-size:clamp(16px,4.6vw,20px);line-height:1;display:grid;place-items:center;padding:0;text-align:center}
+/* Центрируем буквы в круглых кнопках, не меняя их размер. */
+#gameScreen .letter{display:grid;place-items:center;padding:0;line-height:1;text-align:center;-webkit-appearance:none;appearance:none}
+@media(max-height:700px){.game-level-head .level-title{font-size:17px}}
+@media(max-width:360px){.game-level-head .level-title{font-size:17px}.game-level-head .eyebrow{font-size:9px}}
 </style>
 </head>
 <body>
 <div class="app">
 <header class="top">
  <div class="brand"><img class="brand-icon" src="slovo-icon-92.jpg" alt=""><div><div class="brand-name">Слово за словом</div></div></div>
+ <div class="game-level-head"><div><div class="eyebrow" id="chapterLabel">Глава 1 · Начало</div><div class="level-title" id="levelTitle">Уровень 1</div></div></div>
  <div class="coin-pill"><span class="coin">★</span><span id="coins">100</span></div>
 </header>
 <main>
@@ -99,7 +109,7 @@ main{min-height:0;overflow:hidden}.screen.active{min-height:0;overflow:hidden}.l
  <div class="menu-progress" id="menuProgress">50 уровней · офлайн-режим</div>
 </section>
 <section id="gameScreen" class="screen">
- <div class="level-head"><div><div class="eyebrow" id="chapterLabel">Глава 1 · Начало</div><div class="level-title" id="levelTitle">Уровень 1</div></div><div class="progress-text" id="progressText">0 / 5 слов</div></div>
+ <div class="progress-text" id="progressText">0 / 5 слов</div>
  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
  <div class="game-card">
   <div class="card-top"><div class="card-label">Найди все слова</div><div class="level-tag" id="difficulty">Разминка</div></div>
@@ -289,9 +299,9 @@ function hintWord(){const words=levelData()[1],next=words.find(w=>!solvedList().
 function showWin(){const conf=$('confetti');conf.innerHTML='';for(let i=0;i<24;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.animationDelay=Math.random()*.5+'s';p.style.background=['#8e7be9','#f4c86a','#75c9a5','#f39baf'][i%4];conf.append(p);}openModal(`<div class="modal-emoji">🎉</div><h2>Уровень пройден!</h2><p>Все слова найдены. Ты отлично справился!<br>В награду — ещё 20 монет.</p><button class="action primary" id="nextLevelBtn">${state.level===49?'На карту уровней':'Следующий уровень →'}</button><button class="secondary-link" id="stayBtn">Остаться здесь</button>`);state.coins+=20;state.unlocked=Math.max(state.unlocked,Math.min(49,state.level+1));save();updateCoins();$('nextLevelBtn').onclick=()=>{closeModal();if(state.level<49){state.level++;letterOrder=[];clearEntry();render();}else showMap();};$('stayBtn').onclick=closeModal;}
 function openModal(html){$('modal').innerHTML=html;$('modalBackdrop').classList.add('show');}
 function closeModal(){$('modalBackdrop').classList.remove('show');}
-function showMap(){clearEntry();$('menuScreen').classList.remove('active');$('gameScreen').classList.remove('active');$('mapScreen').classList.add('active');const wrap=$('chapters');wrap.innerHTML='';for(let c=0;c<5;c++){const section=document.createElement('div');section.className='chapter';const head=document.createElement('div');head.className='chapter-head';head.innerHTML=`<div class="chapter-name">${c+1}. ${CHAPTERS[c]}</div><div class="chapter-caption">${Math.max(0,Math.min(10,state.unlocked-c*10+1))} / 10 открыто</div>`;section.append(head);const grid=document.createElement('div');grid.className='level-grid';for(let j=0;j<10;j++){const n=c*10+j,done=(state.solved[n]||[]).length===LEVELS[n][1].length,unlocked=n<=state.unlocked;const b=document.createElement('button');b.className='level-btn'+(done?' done':(unlocked?'':' locked'))+(n===state.level?' current':'');b.innerHTML=`${done?'✓':unlocked?n+1:'🔒'}<small>${done?'готово':unlocked?'уровень':''}</small>`;b.disabled=!unlocked;b.onclick=()=>{state.level=n;letterOrder=[];save();enterGame();};grid.append(b);}section.append(grid);wrap.append(section);} }
-function enterGame(){$('menuScreen').classList.remove('active');$('mapScreen').classList.remove('active');$('gameScreen').classList.add('active');render();}
-function showMenu(){$('gameScreen').classList.remove('active');$('mapScreen').classList.remove('active');$('menuScreen').classList.add('active');$('continueBtn').disabled=!hasSave;updateCoins();const count=Object.values(state.solved||{}).reduce((n,a)=>n+a.length,0);$('menuProgress').textContent='Уровень '+(state.level+1)+' · найдено слов: '+count;}
+function showMap(){clearEntry();$('menuScreen').classList.remove('active');$('gameScreen').classList.remove('active');$('gameScreen').closest('.app').querySelector('.top').classList.remove('game-active');$('mapScreen').classList.add('active');const wrap=$('chapters');wrap.innerHTML='';for(let c=0;c<5;c++){const section=document.createElement('div');section.className='chapter';const head=document.createElement('div');head.className='chapter-head';head.innerHTML=`<div class="chapter-name">${c+1}. ${CHAPTERS[c]}</div><div class="chapter-caption">${Math.max(0,Math.min(10,state.unlocked-c*10+1))} / 10 открыто</div>`;section.append(head);const grid=document.createElement('div');grid.className='level-grid';for(let j=0;j<10;j++){const n=c*10+j,done=(state.solved[n]||[]).length===LEVELS[n][1].length,unlocked=n<=state.unlocked;const b=document.createElement('button');b.className='level-btn'+(done?' done':(unlocked?'':' locked'))+(n===state.level?' current':'');b.innerHTML=`${done?'✓':unlocked?n+1:'🔒'}<small>${done?'готово':unlocked?'уровень':''}</small>`;b.disabled=!unlocked;b.onclick=()=>{state.level=n;letterOrder=[];save();enterGame();};grid.append(b);}section.append(grid);wrap.append(section);} }
+function enterGame(){$('menuScreen').classList.remove('active');$('mapScreen').classList.remove('active');$('gameScreen').classList.add('active');$('gameScreen').closest('.app').querySelector('.top').classList.add('game-active');render();}
+function showMenu(){$('gameScreen').classList.remove('active');$('gameScreen').closest('.app').querySelector('.top').classList.remove('game-active');$('mapScreen').classList.remove('active');$('menuScreen').classList.add('active');$('continueBtn').disabled=!hasSave;updateCoins();const count=Object.values(state.solved||{}).reduce((n,a)=>n+a.length,0);$('menuProgress').textContent='Уровень '+(state.level+1)+' · найдено слов: '+count;}
 $('continueBtn').onclick=()=>enterGame();
 $('levelsMenuBtn').onclick=showMap;
 $('newGameBtn').onclick=()=>{openModal('<div class="modal-emoji">✨</div><h2>Начать новую игру?</h2><p>Прогресс и найденные слова будут сброшены. Начнёшь с первого уровня.</p><button class="action primary" id="newGameYes">Начать новую игру</button><button class="secondary-link" id="newGameNo">Отмена</button>');$('newGameYes').onclick=()=>{state={level:0,coins:100,solved:{},unlocked:0,extraFound:{}};letterOrder=[];clearEntry();save();closeModal();enterGame();};$('newGameNo').onclick=closeModal;};
