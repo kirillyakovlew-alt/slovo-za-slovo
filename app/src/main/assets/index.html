@@ -47,6 +47,7 @@ main{min-height:0;overflow:hidden}.screen.active{min-height:0;overflow:hidden}.l
 .menu-caption{font-size:13px;color:var(--muted);margin-top:-9px}
 .menu-actions{display:flex;flex-direction:column;gap:12px;margin-top:12px}
 .menu-action{width:100%;min-height:58px;border-radius:19px;padding:15px 18px;font-size:16px;font-weight:900;background:linear-gradient(135deg,#fff,#f0eaff);border:1px solid #fff;box-shadow:0 7px 18px #7656b51a;color:#6250a8}
+.menu-action:disabled{opacity:.38;filter:grayscale(.65);box-shadow:none;cursor:default;transform:none}
 .menu-action.primary{background:linear-gradient(135deg,#ff6eae,#8a63ed);color:#fff;box-shadow:0 8px 20px #a66ce64a}
 .menu-action:active{transform:scale(.985)}
 .menu-progress{font-size:12px;color:var(--muted);margin-top:4px}
@@ -156,11 +157,11 @@ const EXTRA_NOUNS=new Set("абажур абаз абазин абак абак�
 const CHAPTERS=['Первые шаги','Разминка для ума','Словесный мастер','Испытание букв','Мастер слова'];
 const DIFF=['Разминка','Легко','Средне','Сложнее','Эксперт'];
 const $=id=>document.getElementById(id);
-let state={level:0,coins:100,solved:{},unlocked:0};
-try{const saved=JSON.parse(localStorage.getItem('slovo-save-v1')||'null');if(saved)state={...state,...saved};}catch(e){}
+let state={level:0,coins:100,solved:{},unlocked:0};let hasSave=false;
+try{const saved=JSON.parse(localStorage.getItem('slovo-save-v1')||'null');if(saved){state={...state,...saved};hasSave=true;}}catch(e){}
 let selected=[],letterOrder=[],toastTimer;
 const normalize=s=>s.toLocaleLowerCase('ru-RU').replaceAll('ё','е');
-function save(){localStorage.setItem('slovo-save-v1',JSON.stringify(state));}
+function save(){localStorage.setItem('slovo-save-v1',JSON.stringify(state));hasSave=true;}
 function solvedList(i=state.level){return state.solved[i]||[];}
 function levelData(){return LEVELS[state.level];}
 function chapterFor(i){return Math.floor(i/10);}
@@ -264,7 +265,7 @@ function openModal(html){$('modal').innerHTML=html;$('modalBackdrop').classList.
 function closeModal(){$('modalBackdrop').classList.remove('show');}
 function showMap(){clearEntry();$('menuScreen').classList.remove('active');$('gameScreen').classList.remove('active');$('mapScreen').classList.add('active');const wrap=$('chapters');wrap.innerHTML='';for(let c=0;c<5;c++){const section=document.createElement('div');section.className='chapter';const head=document.createElement('div');head.className='chapter-head';head.innerHTML=`<div class="chapter-name">${c+1}. ${CHAPTERS[c]}</div><div class="chapter-caption">${Math.max(0,Math.min(10,state.unlocked-c*10+1))} / 10 открыто</div>`;section.append(head);const grid=document.createElement('div');grid.className='level-grid';for(let j=0;j<10;j++){const n=c*10+j,done=(state.solved[n]||[]).length===LEVELS[n][1].length,unlocked=n<=state.unlocked;const b=document.createElement('button');b.className='level-btn'+(done?' done':(unlocked?'':' locked'))+(n===state.level?' current':'');b.innerHTML=`${done?'✓':unlocked?n+1:'🔒'}<small>${done?'готово':unlocked?'уровень':''}</small>`;b.disabled=!unlocked;b.onclick=()=>{state.level=n;letterOrder=[];save();enterGame();};grid.append(b);}section.append(grid);wrap.append(section);} }
 function enterGame(){$('menuScreen').classList.remove('active');$('mapScreen').classList.remove('active');$('gameScreen').classList.add('active');render();}
-function showMenu(){$('gameScreen').classList.remove('active');$('mapScreen').classList.remove('active');$('menuScreen').classList.add('active');updateCoins();const count=Object.values(state.solved||{}).reduce((n,a)=>n+a.length,0);$('menuProgress').textContent='Уровень '+(state.level+1)+' · найдено слов: '+count;}
+function showMenu(){$('gameScreen').classList.remove('active');$('mapScreen').classList.remove('active');$('menuScreen').classList.add('active');$('continueBtn').disabled=!hasSave;updateCoins();const count=Object.values(state.solved||{}).reduce((n,a)=>n+a.length,0);$('menuProgress').textContent='Уровень '+(state.level+1)+' · найдено слов: '+count;}
 $('continueBtn').onclick=()=>enterGame();
 $('levelsMenuBtn').onclick=showMap;
 $('newGameBtn').onclick=()=>{openModal('<div class="modal-emoji">✨</div><h2>Начать новую игру?</h2><p>Прогресс и найденные слова будут сброшены. Начнёшь с первого уровня.</p><button class="action primary" id="newGameYes">Начать новую игру</button><button class="secondary-link" id="newGameNo">Отмена</button>');$('newGameYes').onclick=()=>{state={level:0,coins:100,solved:{},unlocked:0,extraFound:{}};letterOrder=[];clearEntry();save();closeModal();enterGame();};$('newGameNo').onclick=closeModal;};
