@@ -54,7 +54,7 @@ main{min-height:0;overflow:hidden}.screen.active{min-height:0;overflow:hidden}.l
 #gameScreen .slots{max-height:40%;gap:3px;padding:3px 0}
 #gameScreen .cell{border-radius:7px;font-size:clamp(13px,3.8vw,17px)}
 #gameScreen .word-entry{margin:2px auto;min-height:31px}
-#gameScreen .wheel-wrap{flex:0 1 auto}
+#gameScreen .wheel-wrap{flex:0 0 auto;margin-top:auto}
 @media(max-height:700px){
  #gameScreen .level-head{min-height:36px;margin:0 2px 3px}
  #gameScreen .level-title{font-size:19px}
@@ -87,6 +87,10 @@ main{min-height:0;overflow:hidden}.screen.active{min-height:0;overflow:hidden}.l
 #gameScreen .letter{display:grid;place-items:center;padding:0;line-height:1;text-align:center;-webkit-appearance:none;appearance:none}
 @media(max-height:700px){.game-level-head .level-title{font-size:17px}}
 @media(max-width:360px){.game-level-head .level-title{font-size:17px}.game-level-head .eyebrow{font-size:9px}}
+/* Круг и нижние кнопки закреплены у нижнего края игровой карточки. */
+#gameScreen .game-card{justify-content:flex-start}
+#gameScreen .wheel-wrap{flex:0 0 auto;margin-top:auto}
+#gameScreen .shuffle,#gameScreen .actions{flex:0 0 auto}
 </style>
 </head>
 <body>
