@@ -1,13 +1,1 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="512dp" android:height="512dp" android:viewportWidth="512" android:viewportHeight="512">
-<path android:fillColor="#0879E8" android:pathData="M72,0H440Q512,0 512,72V440Q512,512 440,512H72Q0,512 0,440V72Q0,0 72,0Z"/>
-<path android:fillColor="#1599F5" android:pathData="M0,125L190,220L168,244L0,176Z M512,125L322,220L344,244L512,176Z M0,392L178,310L188,334L0,430Z M512,392L334,310L324,334L512,430Z"/>
-<path android:fillColor="#FFB800" android:pathData="M256,208A144,144 0 1,0 256,496A144,144 0 1,0 256,208Z"/>
-<path android:fillColor="#FFF3D1" android:pathData="M256,223A129,129 0 1,0 256,481A129,129 0 1,0 256,223Z"/>
-<path android:fillColor="#F0D59B" android:pathData="M250,352L165,242L173,236L256,344Z M262,352L347,242L339,236L256,344Z M250,352L165,462L173,468L256,360Z M262,352L347,462L339,468L256,360Z"/>
-<path android:fillColor="#17366F" android:pathData="M184,286C175,279 164,277 153,281C133,288 126,310 139,326C151,342 174,344 190,332L190,350C166,364 134,356 122,333C107,304 126,271 157,265C168,263 178,265 190,270Z"/>
-<path android:fillColor="#17366F" android:pathData="M256,245A30,30 0 1,0 256,305A30,30 0 1,0 256,245Z M256,260A15,15 0 1,1 256,290A15,15 0 1,1 256,260Z"/>
-<path android:fillColor="#17366F" android:pathData="M320,280H338V343H320V326H300V343H282V280H300V310H320Z"/>
-<path android:fillColor="#17366F" android:pathData="M145,375H178C199,375 208,398 193,411C211,427 198,454 175,454H145Z M163,390V405H175C184,405 184,390 175,390Z M163,420V439H176C187,439 187,420 176,420Z"/>
-<path android:fillColor="#17366F" android:pathData="M320,454L342,375H360L382,454H362L358,438H343L339,454Z M347,422H354L350,400Z"/>
-<path android:fillColor="#17366F" android:pathData="M238,392H269C294,392 300,425 279,438C273,442 264,443 256,443H255V466H238Z M255,407V428H266C278,428 278,407 266,407Z"/>
-</vector>
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android" android:src="@drawable/ic_launcher_image" android:gravity="center" />
