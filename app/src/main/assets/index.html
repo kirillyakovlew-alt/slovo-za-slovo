@@ -40,6 +40,10 @@ main{min-height:0;overflow:hidden}.screen.active{min-height:0;overflow:hidden}.l
 @media(max-width:360px){.letters{width:min(66vw,min(38vh,245px));height:min(66vw,min(38vh,245px))}.letter{font-size:22px}}
 
 
+/* Скрываем название с иконкой и счётчик слов только во время игры. */
+.app:has(#gameScreen.active)>.top .brand{display:none}
+#gameScreen .progress-text{display:none}
+
 /* Start menu and navigation */
 #menuScreen{justify-content:center;align-items:stretch;gap:18px;padding:18px 4px 26px;text-align:center}
 .menu-art{width:min(44vw,170px);height:min(44vw,170px);object-fit:cover;border-radius:32px;align-self:center;box-shadow:0 12px 30px #7955b52b}
