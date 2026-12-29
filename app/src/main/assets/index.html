@@ -225,7 +225,7 @@ function renderLetters(){const box=$('letters');box.innerHTML='<svg class=\"sele
 function updateSelectionLine(){const path=$('selectionPath');if(!path)return;const n=letterOrder.length,r=36.5;const points=selected.map(i=>{const a=-Math.PI/2+2*Math.PI*i/n;return (50+Math.cos(a)*r)+','+(50+Math.sin(a)*r)});path.setAttribute('points',points.join(' '));}
 document.addEventListener('pointermove',e=>{if(!drawing)return;const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('.letter');if(el){const i=Number(el.dataset.index);if(i!==lastPointerIndex){lastPointerIndex=i;drawPathCount++;chooseLetter(i);}}});
 document.addEventListener('pointerup',()=>{if(drawing){drawing=false;lastPointerIndex=-1;if(drawChanged&&drawPathCount>1&&selected.length){submit();}drawChanged=false;drawPathCount=0;}});
-function renderEntry(){const box=$('entry');box.innerHTML='';if(!selected.length){const s=document.createElement('span');s.className='entry-placeholder';s.textContent='Нажимай на буквы ниже';box.append(s);return;}selected.forEach(i=>{const s=document.createElement('span');s.className='entry-letter';s.textContent=letterOrder[i];box.append(s);});}
+function renderEntry(){const box=$('entry');box.innerHTML='';if(!selected.length){const s=document.createElement('span');s.className='entry-placeholder';s.textContent='';box.append(s);return;}selected.forEach(i=>{const s=document.createElement('span');s.className='entry-letter';s.textContent=letterOrder[i];box.append(s);});}
 function clearEntry(){drawing=false;drawChanged=false;drawPathCount=0;selected=[];renderEntry();renderLetters();}
 function animateWordFlight(word,sourceRects){
  const placed=makeCrossword(levelData()[1]).placed.find(p=>p.word===word);if(!placed||!sourceRects.length)return;
