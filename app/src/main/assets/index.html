@@ -40,6 +40,25 @@ main{min-height:0;overflow:hidden}.screen.active{min-height:0;overflow:hidden}.l
 @media(max-width:360px){.letters{width:min(66vw,min(38vh,245px));height:min(66vw,min(38vh,245px))}.letter{font-size:22px}}
 
 
+/* Новая компоновка: монеты справа, больше места и крупнее клетки кроссворда. */
+.top{justify-content:flex-end}
+.coin-pill{margin-left:auto}
+#gameScreen .level-head{margin:0 2px 5px;min-height:42px;align-items:center}
+#gameScreen .level-title{font-size:22px;line-height:1.05}
+#gameScreen .eyebrow{font-size:11px}
+#gameScreen .progress-track{margin-bottom:6px}
+#gameScreen .game-card{justify-content:flex-start;gap:5px;padding:9px 9px 8px}
+#gameScreen .slots{max-height:40%;gap:3px;padding:3px 0}
+#gameScreen .cell{border-radius:7px;font-size:clamp(13px,3.8vw,17px)}
+#gameScreen .word-entry{margin:2px auto;min-height:31px}
+#gameScreen .wheel-wrap{flex:0 1 auto}
+@media(max-height:700px){
+ #gameScreen .level-head{min-height:36px;margin:0 2px 3px}
+ #gameScreen .level-title{font-size:19px}
+ #gameScreen .game-card{gap:3px;padding:6px 7px}
+ #gameScreen .slots{max-height:38%}
+}
+
 /* Скрываем название с иконкой и счётчик слов только во время игры. */
 .top .brand{display:none}
 #gameScreen .progress-text{display:none}
@@ -220,7 +239,7 @@ function makeCrossword(words){
  return {placed,grid,minX:Math.min(...xs),minY:Math.min(...ys),maxX:Math.max(...xs),maxY:Math.max(...ys)};
 }
 function render(){const [base,words]=levelData();$('levelTitle').textContent='Уровень '+(state.level+1);$('chapterLabel').textContent='Глава '+(chapterFor(state.level)+1)+' · '+CHAPTERS[chapterFor(state.level)];$('difficulty').textContent=DIFF[Math.min(4,Math.floor(state.level/10))];const done=solvedList().length;$('progressText').textContent=`${done} / ${words.length} слов`;$('progressFill').style.width=(done/words.length*100)+'%';
- const slots=$('slots');slots.innerHTML='';const cw=makeCrossword(words),cols=cw.maxX-cw.minX+1,rows=cw.maxY-cw.minY+1;slots.style.display='grid';slots.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;slots.style.gridTemplateRows=`repeat(${rows},minmax(0,1fr))`;slots.style.aspectRatio=cols+'/'+rows;slots.style.maxWidth='100%';slots.style.width='min(100%, '+(cols*28)+'px)';slots.style.margin='0 auto';
+ const slots=$('slots');slots.innerHTML='';const cw=makeCrossword(words),cols=cw.maxX-cw.minX+1,rows=cw.maxY-cw.minY+1;slots.style.display='grid';slots.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;slots.style.gridTemplateRows=`repeat(${rows},minmax(0,1fr))`;slots.style.aspectRatio=cols+'/'+rows;slots.style.maxWidth='100%';slots.style.width='min(100%, '+(cols*36)+'px)';slots.style.margin='0 auto';
  const solved=new Set(solvedList());for(const [pos,info] of cw.grid){const [x,y]=pos.split(',').map(Number),c=document.createElement('div');c.className='cell';c.dataset.x=x;c.dataset.y=y;c.style.gridColumn=String(x-cw.minX+1);c.style.gridRow=String(y-cw.minY+1);c.style.width='100%';c.style.height='100%';c.style.minWidth='0';c.style.minHeight='0';const owners=cw.placed.filter(p=>p.word.includes(info.ch)&&((p.dir==='h'&&y===p.y&&x>=p.x&&x<p.x+p.word.length)||(p.dir==='v'&&x===p.x&&y>=p.y&&y<p.y+p.word.length)));const isDone=owners.some(p=>solved.has(p.word));const hinted=(state.hintedCells?.[state.level]||[]).includes(pos);c.classList.toggle('filled',isDone);c.classList.toggle('hinted',!isDone&&hinted);c.textContent=(isDone||hinted)?info.ch.toLocaleUpperCase('ru-RU'):'';c.title=owners.map(p=>p.word.toLocaleUpperCase('ru-RU')).join(' · ');slots.append(c);}
  if(!letterOrder.length)letterOrder=shuffle([...base]);renderLetters();renderEntry();updateCoins();$('hintBtn').disabled=done===words.length;$('submitBtn').disabled=done===words.length;
 }
