@@ -23,14 +23,11 @@ jobs:
           gradle-version: '8.9'
       - name: Verify custom launcher icon
         run: test -s app/src/main/res/drawable-nodpi/ic_launcher_image.jpg
-      - name: Generate high-resolution nature backgrounds
+      - name: Verify high-resolution nature backgrounds
         run: |
-          sudo apt-get update
-          sudo apt-get install -y librsvg2-bin imagemagick
-          for svg in app/src/main/assets/nature/*.svg; do
-            jpg="${svg%.svg}.jpg"
-            rsvg-convert -w 1000 -h 1500 "$svg" | magick - -strip -quality 90 "$jpg"
-            test -s "$jpg"
+          for name in coast forest lake meadow pond stream; do
+            test -s "app/src/main/assets/nature/$name.jpg" || { echo "Missing background: $name.jpg"; exit 1; }
+            echo "$name.jpg: $(stat -c%s "app/src/main/assets/nature/$name.jpg") bytes"
           done
       - run: gradle --no-daemon assembleDebug
       - name: Verify APK size and bundled backgrounds
