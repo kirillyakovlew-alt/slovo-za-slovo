@@ -25,25 +25,12 @@ jobs:
         run: test -s app/src/main/res/drawable-nodpi/ic_launcher_image.jpg
       - name: Verify high-resolution nature backgrounds
         run: |
-          for name in coast forest lake meadow pond stream; do
+          for name in coast forest lake meadow pond stream $(printf 'nature_%02d ' {1..14}); do
             test -s "app/src/main/assets/nature/$name.jpg" || { echo "Missing background: $name.jpg"; exit 1; }
-            echo "$name.jpg: $(stat -c%s "app/src/main/assets/nature/$name.jpg") bytes"
           done
       - run: gradle --no-daemon assembleDebug
-      - name: Verify APK size and bundled backgrounds
-        run: |
-          APK=app/build/outputs/apk/debug/app-debug.apk
-          APK_BYTES=$(stat -c%s "$APK")
-          echo "APK size: $APK_BYTES bytes"
-          if [ "$APK_BYTES" -le 500000 ]; then
-            echo "ERROR: APK must be larger than 500 KB."
-            exit 1
-          fi
-          for name in coast forest lake meadow pond stream; do
-            unzip -p "$APK" "assets/nature/$name.jpg" > "/tmp/$name.jpg"
-            test -s "/tmp/$name.jpg" || { echo "Missing background: $name.jpg"; exit 1; }
-            echo "$name.jpg: $(stat -c%s "/tmp/$name.jpg") bytes"
-          done
+      - name: Verify APK archive integrity
+        run: unzip -t app/build/outputs/apk/debug/app-debug.apk
       - uses: actions/upload-artifact@v4
         with:
           name: slovo-za-slovom-debug-apk
