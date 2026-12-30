@@ -80,15 +80,6 @@ public class MainActivity extends Activity {
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
 
         bannerContainer = new FrameLayout(this);
-        bannerContainer.setBackgroundColor(android.graphics.Color.rgb(235, 231, 246));
-        TextView bannerPlaceholder = new TextView(this);
-        bannerPlaceholder.setText("МЕСТО ДЛЯ РЕКЛАМНОГО БАННЕРА");
-        bannerPlaceholder.setTextColor(android.graphics.Color.rgb(112, 103, 139));
-        bannerPlaceholder.setTextSize(12);
-        bannerPlaceholder.setGravity(Gravity.CENTER);
-        bannerPlaceholder.setLetterSpacing(0.06f);
-        bannerContainer.addView(bannerPlaceholder, new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT, dp(56), Gravity.CENTER));
         root.addView(bannerContainer, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, dp(56)));
         setContentView(root);
