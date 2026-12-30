@@ -181,6 +181,10 @@ try{const saved=JSON.parse(localStorage.getItem('slovo-save-v1')||'null');if(sav
 let selected=[],letterOrder=[],toastTimer;
 let rewardAdPending=false;
 window.onInterstitialClosed=function(){advanceToNextLevel();};
+window.onInterstitialUnavailable=function(){
+ openModal('<div class="modal-emoji">🎬</div><h2>Место для видеорекламы</h2><div style="margin:18px auto;padding:28px 12px;max-width:320px;border:2px dashed #9b8bc9;border-radius:16px;background:#f0ecfa;color:#76689e;font-weight:700;text-align:center;">ЗДЕСЬ БУДЕТ ВИДЕОРОЛИК</div><p>Здесь будет показываться реклама между уровнями.</p><button class="action primary" id="continueAfterAdBtn">Продолжить</button>');
+ $('continueAfterAdBtn').onclick=()=>{closeModal();advanceToNextLevel();};
+};
 window.onRewardAdResult=function(earned){
  rewardAdPending=false;
  if(earned){state.coins+=50;save();updateCoins();toast('Начислено 50 очков за просмотр видео!');}
