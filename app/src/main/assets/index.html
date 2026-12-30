@@ -337,7 +337,19 @@ function showMap(){clearEntry();$('menuScreen').classList.remove('active');$('ga
 function setGameBackground(){const game=$('gameScreen'),card=game.querySelector('.game-card');let bg=card.querySelector('.game-bg-image');if(!bg){bg=document.createElement('img');bg.className='game-bg-image';bg.alt='';bg.setAttribute('aria-hidden','true');bg.decoding='async';card.insertBefore(bg,card.firstChild);}chooseNatureBackground();bg.src='nature/'+activeNatureBackground;bg.onload=()=>{bg.dataset.loaded='true';};bg.onerror=()=>{bg.dataset.loaded='false';console.error('Не удалось загрузить фон игровой карточки:',bg.currentSrc||bg.src);};}
 function enterGame(){ $('menuScreen').classList.remove('active');$('mapScreen').classList.remove('active');setGameBackground();const game=$('gameScreen');game.classList.add('active');game.closest('.app').querySelector('.top').classList.add('game-active');render();}
 function showMenu(){$('gameScreen').classList.remove('active');$('gameScreen').closest('.app').querySelector('.top').classList.remove('game-active');$('mapScreen').classList.remove('active');$('menuScreen').classList.add('active');$('continueBtn').disabled=!hasSave;updateCoins();const count=Object.values(state.solved||{}).reduce((n,a)=>n+a.length,0);$('menuProgress').textContent='Уровень '+(state.level+1)+' · найдено слов: '+count;}
-$('continueBtn').onclick=()=>enterGame();
+function continueGame(){
+ const words=levelData()[1];
+ if(solvedList().length>=words.length){
+  if(state.level>=49){state.unlocked=49;save();showMap();return;}
+  state.unlocked=Math.max(state.unlocked,Math.min(49,state.level+1));
+  state.level=Math.min(49,state.level+1);
+  letterOrder=[];
+  clearEntry();
+  save();
+ }
+ enterGame();
+}
+$('continueBtn').onclick=continueGame;
 $('levelsMenuBtn').onclick=showMap;
 $('newGameBtn').onclick=()=>{openModal('<div class="modal-emoji">✨</div><h2>Начать новую игру?</h2><p>Прогресс и найденные слова будут сброшены. Начнёшь с первого уровня.</p><button class="action primary" id="newGameYes">Начать новую игру</button><button class="secondary-link" id="newGameNo">Отмена</button>');$('newGameYes').onclick=()=>{state={level:0,coins:100,solved:{},unlocked:0,extraFound:{}};letterOrder=[];clearEntry();save();closeModal();enterGame();};$('newGameNo').onclick=closeModal;};
 $('menuBtn').onclick=showMenu;
