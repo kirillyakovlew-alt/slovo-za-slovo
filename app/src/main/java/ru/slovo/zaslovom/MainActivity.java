@@ -126,6 +126,7 @@ public class MainActivity extends Activity {
                         runOnUiThread(() -> {
                             if (bannerContainer != null) {
                                 bannerContainer.removeAllViews();
+                                bannerContainer.getLayoutParams().height = LinearLayout.LayoutParams.WRAP_CONTENT;
                                 bannerContainer.addView(bannerAdView, new FrameLayout.LayoutParams(
                                         FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT,
                                         Gravity.CENTER));
@@ -166,7 +167,7 @@ public class MainActivity extends Activity {
                 }
                 InterstitialAd ad = InterstitialAdPreloader.pollAd(INTERSTITIAL_ID);
                 if (ad == null) {
-                    callJs("window.onInterstitialClosed && window.onInterstitialClosed()");
+                    callJs("window.onInterstitialUnavailable && window.onInterstitialUnavailable()");
                     return;
                 }
                 AtomicBoolean finished = new AtomicBoolean(false);
@@ -180,7 +181,9 @@ public class MainActivity extends Activity {
                     @Override public void onAdFailedToShowFullScreenContent(
                             @NonNull FullScreenContentError error) {
                         Log.w(TAG, "Interstitial failed to show: " + error.getMessage());
-                        finish.run();
+                        if (finished.compareAndSet(false, true)) {
+                            callJs("window.onInterstitialUnavailable && window.onInterstitialUnavailable()");
+                        }
                     }
                 });
                 try {
