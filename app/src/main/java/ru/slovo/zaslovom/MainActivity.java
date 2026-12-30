@@ -13,6 +13,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 
@@ -75,9 +76,17 @@ public class MainActivity extends Activity {
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
 
         bannerContainer = new FrameLayout(this);
-        bannerContainer.setVisibility(View.GONE);
+        bannerContainer.setBackgroundColor(android.graphics.Color.rgb(235, 231, 246));
+        TextView bannerPlaceholder = new TextView(this);
+        bannerPlaceholder.setText("МЕСТО ДЛЯ РЕКЛАМНОГО БАННЕРА");
+        bannerPlaceholder.setTextColor(android.graphics.Color.rgb(112, 103, 139));
+        bannerPlaceholder.setTextSize(12);
+        bannerPlaceholder.setGravity(Gravity.CENTER);
+        bannerPlaceholder.setLetterSpacing(0.06f);
+        bannerContainer.addView(bannerPlaceholder, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, dp(56), Gravity.CENTER));
         root.addView(bannerContainer, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(56)));
         setContentView(root);
 
         if (savedInstanceState != null) {
@@ -101,28 +110,32 @@ public class MainActivity extends Activity {
                 }))).start();
     }
 
+    private int dp(int value) {
+        return (int) (value * getResources().getDisplayMetrics().density + 0.5f);
+    }
+
     private void loadBanner() {
         if (isFinishing() || bannerContainer == null) return;
         DisplayMetrics metrics = getResources().getDisplayMetrics();
         int widthDp = (int) (metrics.widthPixels / metrics.density);
         AdSize size = AdSize.getLargeAnchoredAdaptiveBannerAdSize(this, widthDp);
         bannerAdView = new AdView(this);
-        bannerContainer.removeAllViews();
-        bannerContainer.addView(bannerAdView, new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT,
-                Gravity.CENTER));
         bannerAdView.loadAd(new BannerAdRequest.Builder(BANNER_ID, size).build(),
                 new AdLoadCallback<BannerAd>() {
                     @Override public void onAdLoaded(@NonNull BannerAd ad) {
                         runOnUiThread(() -> {
-                            if (bannerContainer != null) bannerContainer.setVisibility(View.VISIBLE);
+                            if (bannerContainer != null) {
+                                bannerContainer.removeAllViews();
+                                bannerContainer.addView(bannerAdView, new FrameLayout.LayoutParams(
+                                        FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT,
+                                        Gravity.CENTER));
+                            }
                         });
                     }
                     @Override public void onAdFailedToLoad(@NonNull LoadAdError error) {
                         Log.w(TAG, "Banner failed: " + error.getMessage());
-                        runOnUiThread(() -> {
-                            if (bannerContainer != null) bannerContainer.setVisibility(View.GONE);
-                        });
+                        // Keep the visible placeholder when no ad is available.
+
                     }
                 });
     }
@@ -148,7 +161,7 @@ public class MainActivity extends Activity {
         public void showInterstitial() {
             runOnUiThread(() -> {
                 if (!adsInitialized) {
-                    callJs("window.onInterstitialClosed && window.onInterstitialClosed()");
+                    callJs("window.onInterstitialUnavailable && window.onInterstitialUnavailable()");
                     return;
                 }
                 InterstitialAd ad = InterstitialAdPreloader.pollAd(INTERSTITIAL_ID);
