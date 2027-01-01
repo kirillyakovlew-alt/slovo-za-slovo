@@ -153,7 +153,6 @@ main{min-height:0;overflow:hidden}.screen.active{min-height:0;overflow:hidden}.l
   <div class="confetti" id="confetti"></div>
  </div>
  <div class="bottom"><button id="mapBtn"><span>▦</span>Все уровни</button><button id="restartBtn"><span>↻</span>Заново</button><button id="menuBtn">⌂ Меню</button></div>
- <div class="ad-slot" id="adSlot" aria-label="Рекламный блок"></div>
 
 </section>
 <section id="mapScreen" class="screen">
@@ -329,10 +328,7 @@ $('hintBtn').onclick=hint;$('shuffleBtn').onclick=()=>{const box=$('letters'),ol
 // Initial validation: every target must be constructible from its source letters.
 for(const [base,words] of LEVELS){const counts=s=>[...normalize(s)].reduce((m,c)=>(m[c]=(m[c]||0)+1,m),{});const b=counts(base);for(const w of words){const c=counts(w);if(Object.keys(c).some(k=>(c[k]||0)>(b[k]||0)))console.warn('Invalid level word',base,w);}}
 showMenu();
-// Рекламная интеграция подготовлена заранее: подключение SDK и ID рекламных блоков добавляется здесь без изменения игровой механики.
-const AD_CONFIG={enabled:false,provider:null,appId:null,bannerUnitId:null,interstitialUnitId:null,showBanner:null,showInterstitial:null};
-function initAds(){const slot=$('adSlot');if(!AD_CONFIG.enabled||!AD_CONFIG.provider)return;slot.classList.add('ad-enabled');slot.textContent='';if(typeof AD_CONFIG.showBanner==='function')AD_CONFIG.showBanner(slot);}
-initAds();
+// All ad formats are provided by the native Yandex Mobile Ads SDK in Android.
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body></html>
