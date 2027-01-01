@@ -6,6 +6,7 @@ import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
@@ -117,6 +118,11 @@ public class MainActivity extends Activity {
 
         bannerAdView = new BannerAdView(this);
         bannerAdView.setAdSize(adSize);
+        // Attach the native ad view before requesting an ad so the SDK can measure its parent.
+        bannerContainer.removeAllViews();
+        bannerContainer.addView(bannerAdView, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
         bannerAdView.setBannerAdEventListener(new BannerAdEventListener() {
             @Override public void onAdLoaded() {
                 runOnUiThread(() -> {
@@ -124,20 +130,26 @@ public class MainActivity extends Activity {
                         if (bannerAdView != null) bannerAdView.destroy();
                         return;
                     }
-                    bannerContainer.removeAllViews();
-                    bannerContainer.addView(bannerAdView, new FrameLayout.LayoutParams(
-                            FrameLayout.LayoutParams.MATCH_PARENT,
-                            FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
-                    bannerContainer.getLayoutParams().height = LinearLayout.LayoutParams.WRAP_CONTENT;
+                    ViewGroup.LayoutParams params = bannerContainer.getLayoutParams();
+                    params.height = LinearLayout.LayoutParams.WRAP_CONTENT;
+                    bannerContainer.setLayoutParams(params);
+                    bannerContainer.setVisibility(View.VISIBLE);
                     bannerContainer.requestLayout();
+                    Log.i(TAG, "Banner ad loaded and attached.");
                 });
             }
             @Override public void onAdFailedToLoad(@NonNull AdRequestError error) {
                 Log.w(TAG, "Banner load failed: " + error.getDescription());
-                // Keep the placeholder. Do not loop retries from a failure callback.
+                runOnUiThread(() -> {
+                    if (bannerContainer != null) bannerContainer.setVisibility(View.GONE);
+                });
             }
-            @Override public void onAdClicked() { }
-            @Override public void onImpression(@Nullable ImpressionData impressionData) { }
+            @Override public void onAdClicked() {
+                Log.i(TAG, "Banner ad clicked.");
+            }
+            @Override public void onAdImpression(@Nullable ImpressionData impressionData) {
+                Log.i(TAG, "Banner ad impression recorded.");
+            }
         });
         bannerAdView.loadAd(new AdRequest.Builder(BANNER_ID).build());
     }
@@ -211,7 +223,7 @@ public class MainActivity extends Activity {
                     }
                 };
                 ad.setAdEventListener(new InterstitialAdEventListener() {
-                    @Override public void onAdShown() { }
+                    @Override public void onAdShown() { Log.i(TAG, "Interstitial ad shown."); }
                     @Override public void onAdFailedToShow(@NonNull AdError error) {
                         Log.w(TAG, "Interstitial show failed: " + error.getDescription());
                         if (finished.compareAndSet(false, true)) {
@@ -222,7 +234,7 @@ public class MainActivity extends Activity {
                     }
                     @Override public void onAdDismissed() { finish.run(); }
                     @Override public void onAdClicked() { }
-                    @Override public void onAdImpression(@Nullable ImpressionData data) { }
+                    @Override public void onAdImpression(@Nullable ImpressionData data) { Log.i(TAG, "Interstitial ad impression recorded."); }
                 });
                 try {
                     ad.show(MainActivity.this);
@@ -256,14 +268,14 @@ public class MainActivity extends Activity {
                     }
                 };
                 ad.setAdEventListener(new RewardedAdEventListener() {
-                    @Override public void onAdShown() { }
+                    @Override public void onAdShown() { Log.i(TAG, "Rewarded ad shown."); }
                     @Override public void onAdFailedToShow(@NonNull AdError error) {
                         Log.w(TAG, "Rewarded show failed: " + error.getDescription());
                         finish.run();
                     }
                     @Override public void onAdDismissed() { finish.run(); }
                     @Override public void onAdClicked() { }
-                    @Override public void onAdImpression(@Nullable ImpressionData data) { }
+                    @Override public void onAdImpression(@Nullable ImpressionData data) { Log.i(TAG, "Rewarded ad impression recorded."); }
                     @Override public void onRewarded(@NonNull Reward reward) {
                         earned.set(true);
                     }
