@@ -40,10 +40,10 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public class MainActivity extends Activity {
     private static final String TAG = "YandexAds";
 
-    // Official Yandex demo ad units. Replace with production IDs before release.
-    private static final String BANNER_ID = "demo-banner-yandex";
-    private static final String INTERSTITIAL_ID = "demo-interstitial-yandex";
-    private static final String REWARDED_ID = "demo-rewarded-yandex";
+    // Production Yandex ad unit IDs provided for this application.
+    private static final String BANNER_ID = "R-M-20780826-1";
+    private static final String INTERSTITIAL_ID = "R-M-20780826-2";
+    private static final String REWARDED_ID = "R-M-20780826-3";
 
     private WebView webView;
     private BannerAdView bannerAdView;
@@ -102,7 +102,7 @@ public class MainActivity extends Activity {
         loadBanner();
         loadInterstitial();
         loadRewarded();
-        Log.i(TAG, "Yandex Mobile Ads integration initialized; demo ad units are active.");
+        Log.i(TAG, "Yandex Mobile Ads integration initialized; production ad units are active.");
     }
 
     private int dp(int value) {
