@@ -404,6 +404,7 @@ showMenu();
  let accepted=false;
  try{accepted=localStorage.getItem(key)==='accepted';}catch(e){}
  const backdrop=$('legalBackdrop'), checkbox=$('legalAccepted'), proceed=$('legalContinue');
+ if(accepted && window.AndroidAds && typeof window.AndroidAds.initializeAds==='function')window.AndroidAds.initializeAds();
  if(!accepted){
   backdrop.classList.add('show');
   document.body.style.overflow='hidden';
@@ -412,6 +413,7 @@ showMenu();
  proceed.addEventListener('click',()=>{
   if(!checkbox.checked)return;
   try{localStorage.setItem(key,'accepted');}catch(e){}
+  if(window.AndroidAds&&typeof window.AndroidAds.initializeAds==='function')window.AndroidAds.initializeAds();
   backdrop.classList.remove('show');
   document.body.style.overflow='';
  });
