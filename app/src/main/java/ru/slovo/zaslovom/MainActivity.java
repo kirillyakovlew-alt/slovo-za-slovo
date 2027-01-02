@@ -2,6 +2,8 @@ package ru.slovazaslovom.game;
 
 import android.app.Activity;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.Gravity;
@@ -56,6 +58,10 @@ public class MainActivity extends Activity {
     private RewardedAd rewardedAd;
     private boolean adsReady = false;
     private boolean adsInitialized = false;
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private final Runnable bannerRetryRunnable = () -> {
+        if (adsReady && !isFinishing()) loadBanner();
+    };
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -122,7 +128,12 @@ public class MainActivity extends Activity {
     }
 
     private void loadBanner() {
-        if (isFinishing() || bannerContainer == null) return;
+        if (!adsReady || isFinishing() || bannerContainer == null) return;
+        mainHandler.removeCallbacks(bannerRetryRunnable);
+        if (bannerAdView != null) {
+            bannerAdView.destroy();
+            bannerAdView = null;
+        }
         final DisplayMetrics metrics = getResources().getDisplayMetrics();
         final int widthDp = Math.round(metrics.widthPixels / metrics.density);
         final BannerAdSize adSize = BannerAdSize.sticky(this, widthDp);
@@ -146,6 +157,7 @@ public class MainActivity extends Activity {
                     bannerContainer.setLayoutParams(params);
                     bannerContainer.setVisibility(View.VISIBLE);
                     bannerContainer.requestLayout();
+                    mainHandler.removeCallbacks(bannerRetryRunnable);
                     Log.i(TAG, "Banner ad loaded and attached.");
                 });
             }
@@ -153,6 +165,15 @@ public class MainActivity extends Activity {
                 Log.w(TAG, "Banner load failed: " + error.getDescription());
                 runOnUiThread(() -> {
                     if (bannerContainer != null) bannerContainer.setVisibility(View.GONE);
+                    if (bannerAdView != null) {
+                        bannerAdView.destroy();
+                        bannerAdView = null;
+                    }
+                    if (adsReady && !isFinishing()) {
+                        mainHandler.removeCallbacks(bannerRetryRunnable);
+                        mainHandler.postDelayed(bannerRetryRunnable, 30_000L);
+                        Log.i(TAG, "Banner retry scheduled in 30 seconds.");
+                    }
                 });
             }
             @Override public void onAdClicked() {
@@ -231,6 +252,7 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> {
                 YandexAds.setUserConsent(false);
                 adsReady = false;
+                mainHandler.removeCallbacks(bannerRetryRunnable);
                 adsInitialized = false;
                 releaseInterstitial();
                 releaseRewarded();
@@ -344,6 +366,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        mainHandler.removeCallbacks(bannerRetryRunnable);
         if (bannerAdView != null) {
             bannerAdView.destroy();
             bannerAdView = null;
