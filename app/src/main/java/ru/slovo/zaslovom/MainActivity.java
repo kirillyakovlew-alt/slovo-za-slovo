@@ -14,7 +14,6 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -49,7 +48,6 @@ public class MainActivity extends Activity {
 
     private WebView webView;
     private BannerAdView bannerContainer;
-    private TextView bannerDiagnostic;
     private InterstitialAdLoader interstitialLoader;
     private InterstitialAd interstitialAd;
     private RewardedAdLoader rewardedLoader;
@@ -88,15 +86,6 @@ public class MainActivity extends Activity {
         root.addView(webView, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
 
-        bannerDiagnostic = new TextView(this);
-        bannerDiagnostic.setText("Проверка баннера: ожидание согласия");
-        bannerDiagnostic.setTextColor(android.graphics.Color.rgb(55, 45, 70));
-        bannerDiagnostic.setTextSize(12);
-        bannerDiagnostic.setPadding(12, 8, 12, 8);
-        bannerDiagnostic.setBackgroundColor(android.graphics.Color.rgb(238, 232, 248));
-        root.addView(bannerDiagnostic, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-
         bannerContainer = new BannerAdView(this);
         bannerContainer.setVisibility(View.INVISIBLE);
         root.addView(bannerContainer, new LinearLayout.LayoutParams(
@@ -111,15 +100,8 @@ public class MainActivity extends Activity {
 
     }
 
-    private void updateBannerDiagnostic(String message) {
-        runOnUiThread(() -> {
-            if (bannerDiagnostic != null) bannerDiagnostic.setText("Баннер: " + message);
-        });
-    }
-
     private void initializeYandexAds() {
         if (adsInitialized || isFinishing()) return;
-        updateBannerDiagnostic("инициализация рекламного SDK…");
         YandexAds.setUserConsent(true);
         YandexAds.setAppAdAnalyticsReporting(false);
         adsInitialized = true;
@@ -127,7 +109,6 @@ public class MainActivity extends Activity {
         YandexAds.initialize(this, () -> runOnUiThread(() -> {
             if (isFinishing() || !adsInitialized) return;
             Log.i(TAG, "Yandex Mobile Ads initialized; preparing ad formats.");
-            updateBannerDiagnostic("SDK инициализирован, отправляем запрос…");
             interstitialLoader = new InterstitialAdLoader(this);
             rewardedLoader = new RewardedAdLoader(this);
             adsReady = true;
@@ -152,7 +133,6 @@ public class MainActivity extends Activity {
             final String bannerId = BANNER_ID;
             Log.i(TAG, "Loading banner. adUnitId=" + bannerId +
                     ", widthDp=" + widthDp + ", viewWidthPx=" + availableWidthPx);
-            updateBannerDiagnostic("запрос отправлен; блок " + bannerId + ", ширина " + widthDp + " dp");
             bannerContainer.setAdSize(adSize);
             bannerContainer.setBannerAdEventListener(new BannerAdEventListener() {
                 @Override public void onAdLoaded() {
@@ -167,13 +147,11 @@ public class MainActivity extends Activity {
                         Log.i(TAG, "Banner loaded and visible. measuredWidth=" +
                                 bannerContainer.getMeasuredWidth() + ", measuredHeight=" +
                                 bannerContainer.getMeasuredHeight());
-                        updateBannerDiagnostic("РЕКЛАМА ЗАГРУЖЕНА и отображается");
                     });
                 }
                 @Override public void onAdFailedToLoad(@NonNull AdRequestError error) {
                     Log.e(TAG, "Banner load failed. code=" + error.getCode() +
                             ", description=" + error.getDescription());
-                    updateBannerDiagnostic("ОШИБКА " + error.getCode() + ": " + error.getDescription());
                     runOnUiThread(() -> {
                         if (bannerContainer != null) bannerContainer.setVisibility(View.GONE);
                         if (adsReady && !isFinishing() && bannerRetryCount < MAX_BANNER_RETRIES) {
@@ -189,7 +167,6 @@ public class MainActivity extends Activity {
                 @Override public void onAdClicked() { Log.i(TAG, "Banner ad clicked."); }
                 @Override public void onImpression(@Nullable ImpressionData data) {
                     Log.i(TAG, "Banner ad impression recorded.");
-                    updateBannerDiagnostic("показ подтверждён (impression)");
                 }
             });
             bannerContainer.loadAd(new AdRequest.Builder(bannerId).build());
@@ -261,7 +238,6 @@ public class MainActivity extends Activity {
         public void disableAds() {
             runOnUiThread(() -> {
                 YandexAds.setUserConsent(false);
-                updateBannerDiagnostic("реклама отключена: согласие отозвано");
                 adsReady = false;
                 mainHandler.removeCallbacks(bannerRetryRunnable);
                 adsInitialized = false;
