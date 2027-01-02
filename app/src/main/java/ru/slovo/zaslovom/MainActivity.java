@@ -6,9 +6,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.DisplayMetrics;
 import android.util.Log;
-import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
@@ -50,14 +48,15 @@ public class MainActivity extends Activity {
     private static final String REWARDED_ID = "R-M-20780826-3";
 
     private WebView webView;
-    private BannerAdView bannerAdView;
-    private FrameLayout bannerContainer;
+    private BannerAdView bannerContainer;
     private InterstitialAdLoader interstitialLoader;
     private InterstitialAd interstitialAd;
     private RewardedAdLoader rewardedLoader;
     private RewardedAd rewardedAd;
     private boolean adsReady = false;
     private boolean adsInitialized = false;
+    private int bannerRetryCount = 0;
+    private static final int MAX_BANNER_RETRIES = 2;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final Runnable bannerRetryRunnable = () -> {
         if (adsReady && !isFinishing()) loadBanner();
@@ -88,10 +87,10 @@ public class MainActivity extends Activity {
         root.addView(webView, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
 
-        bannerContainer = new FrameLayout(this);
-        bannerContainer.setVisibility(View.GONE);
+        bannerContainer = new BannerAdView(this);
+        bannerContainer.setVisibility(View.INVISIBLE);
         root.addView(bannerContainer, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, 0));
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         setContentView(root);
 
         if (savedInstanceState != null) {
@@ -105,85 +104,74 @@ public class MainActivity extends Activity {
     private void initializeYandexAds() {
         if (adsInitialized || isFinishing()) return;
         YandexAds.setUserConsent(true);
-        YandexAds.setUserConsent(true);
         YandexAds.setAppAdAnalyticsReporting(false);
         adsInitialized = true;
-        if (bannerContainer != null) {
-            bannerContainer.setVisibility(View.INVISIBLE);
-            ViewGroup.LayoutParams bannerParams = bannerContainer.getLayoutParams();
-            bannerParams.height = dp(56);
-            bannerContainer.setLayoutParams(bannerParams);
-        }
-        interstitialLoader = new InterstitialAdLoader(this);
-        rewardedLoader = new RewardedAdLoader(this);
-        adsReady = true;
-        loadBanner();
-        loadInterstitial();
-        loadRewarded();
-        Log.i(TAG, "Yandex Mobile Ads integration initialized; production ad units are active.");
-    }
-
-    private int dp(int value) {
-        return (int) (value * getResources().getDisplayMetrics().density + 0.5f);
+        Log.i(TAG, "Starting Yandex Mobile Ads initialization.");
+        YandexAds.initialize(this, () -> runOnUiThread(() -> {
+            if (isFinishing() || !adsInitialized) return;
+            Log.i(TAG, "Yandex Mobile Ads initialized; preparing ad formats.");
+            interstitialLoader = new InterstitialAdLoader(this);
+            rewardedLoader = new RewardedAdLoader(this);
+            adsReady = true;
+            bannerRetryCount = 0;
+            loadBanner();
+            loadInterstitial();
+            loadRewarded();
+        }));
     }
 
     private void loadBanner() {
         if (!adsReady || isFinishing() || bannerContainer == null) return;
         mainHandler.removeCallbacks(bannerRetryRunnable);
-        if (bannerAdView != null) {
-            bannerAdView.destroy();
-            bannerAdView = null;
-        }
-        final DisplayMetrics metrics = getResources().getDisplayMetrics();
-        final int widthDp = Math.round(metrics.widthPixels / metrics.density);
-        final BannerAdSize adSize = BannerAdSize.sticky(this, widthDp);
-
-        bannerAdView = new BannerAdView(this);
-        bannerAdView.setAdSize(adSize);
-        // Attach the native ad view before requesting an ad so the SDK can measure its parent.
-        bannerContainer.removeAllViews();
-        bannerContainer.addView(bannerAdView, new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT,
-                FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
-        bannerAdView.setBannerAdEventListener(new BannerAdEventListener() {
-            @Override public void onAdLoaded() {
-                runOnUiThread(() -> {
-                    if (isFinishing() || bannerContainer == null || bannerAdView == null) {
-                        if (bannerAdView != null) bannerAdView.destroy();
-                        return;
-                    }
-                    ViewGroup.LayoutParams params = bannerContainer.getLayoutParams();
-                    params.height = LinearLayout.LayoutParams.WRAP_CONTENT;
-                    bannerContainer.setLayoutParams(params);
-                    bannerContainer.setVisibility(View.VISIBLE);
-                    bannerContainer.requestLayout();
-                    mainHandler.removeCallbacks(bannerRetryRunnable);
-                    Log.i(TAG, "Banner ad loaded and attached.");
-                });
-            }
-            @Override public void onAdFailedToLoad(@NonNull AdRequestError error) {
-                Log.w(TAG, "Banner load failed: " + error.getDescription());
-                runOnUiThread(() -> {
-                    if (bannerContainer != null) bannerContainer.setVisibility(View.GONE);
-                    if (bannerAdView != null) {
-                        bannerAdView.destroy();
-                        bannerAdView = null;
-                    }
-                    if (adsReady && !isFinishing()) {
-                        mainHandler.removeCallbacks(bannerRetryRunnable);
-                        mainHandler.postDelayed(bannerRetryRunnable, 30_000L);
-                        Log.i(TAG, "Banner retry scheduled in 30 seconds.");
-                    }
-                });
-            }
-            @Override public void onAdClicked() {
-                Log.i(TAG, "Banner ad clicked.");
-            }
-            @Override public void onImpression(@Nullable ImpressionData impressionData) {
-                Log.i(TAG, "Banner ad impression recorded.");
-            }
+        bannerContainer.setVisibility(View.INVISIBLE);
+        bannerContainer.post(() -> {
+            if (!adsReady || isFinishing() || bannerContainer == null) return;
+            final DisplayMetrics metrics = getResources().getDisplayMetrics();
+            int availableWidthPx = bannerContainer.getWidth();
+            if (availableWidthPx <= 0) availableWidthPx = metrics.widthPixels;
+            final int widthDp = Math.round(availableWidthPx / metrics.density);
+            final BannerAdSize adSize = BannerAdSize.sticky(this, widthDp);
+            final String bannerId = BuildConfig.DEBUG ? "demo-banner-yandex" : BANNER_ID;
+            Log.i(TAG, "Loading banner. adUnitId=" + bannerId +
+                    ", widthDp=" + widthDp + ", viewWidthPx=" + availableWidthPx);
+            bannerContainer.setAdSize(adSize);
+            bannerContainer.setBannerAdEventListener(new BannerAdEventListener() {
+                @Override public void onAdLoaded() {
+                    runOnUiThread(() -> {
+                        if (isFinishing() || bannerContainer == null) {
+                            if (bannerContainer != null) bannerContainer.destroy();
+                            return;
+                        }
+                        bannerRetryCount = 0;
+                        bannerContainer.setVisibility(View.VISIBLE);
+                        bannerContainer.requestLayout();
+                        Log.i(TAG, "Banner loaded and visible. measuredWidth=" +
+                                bannerContainer.getMeasuredWidth() + ", measuredHeight=" +
+                                bannerContainer.getMeasuredHeight());
+                    });
+                }
+                @Override public void onAdFailedToLoad(@NonNull AdRequestError error) {
+                    Log.e(TAG, "Banner load failed. code=" + error.getCode() +
+                            ", description=" + error.getDescription());
+                    runOnUiThread(() -> {
+                        if (bannerContainer != null) bannerContainer.setVisibility(View.GONE);
+                        if (adsReady && !isFinishing() && bannerRetryCount < MAX_BANNER_RETRIES) {
+                            bannerRetryCount++;
+                            long delay = bannerRetryCount * 30_000L;
+                            mainHandler.removeCallbacks(bannerRetryRunnable);
+                            mainHandler.postDelayed(bannerRetryRunnable, delay);
+                            Log.i(TAG, "Banner retry " + bannerRetryCount + "/" +
+                                    MAX_BANNER_RETRIES + " scheduled after " + delay + " ms.");
+                        }
+                    });
+                }
+                @Override public void onAdClicked() { Log.i(TAG, "Banner ad clicked."); }
+                @Override public void onImpression(@Nullable ImpressionData data) {
+                    Log.i(TAG, "Banner ad impression recorded.");
+                }
+            });
+            bannerContainer.loadAd(new AdRequest.Builder(bannerId).build());
         });
-        bannerAdView.loadAd(new AdRequest.Builder(BANNER_ID).build());
     }
 
     private void loadInterstitial() {
@@ -258,16 +246,8 @@ public class MainActivity extends Activity {
                 releaseRewarded();
                 interstitialLoader = null;
                 rewardedLoader = null;
-                if (bannerAdView != null) {
-                    bannerAdView.destroy();
-                    bannerAdView = null;
-                }
                 if (bannerContainer != null) {
-                    bannerContainer.removeAllViews();
                     bannerContainer.setVisibility(View.GONE);
-                    ViewGroup.LayoutParams params = bannerContainer.getLayoutParams();
-                    params.height = 0;
-                    bannerContainer.setLayoutParams(params);
                 }
                 Log.i(TAG, "Advertising disabled following withdrawal or refusal of consent.");
             });
@@ -367,10 +347,6 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         mainHandler.removeCallbacks(bannerRetryRunnable);
-        if (bannerAdView != null) {
-            bannerAdView.destroy();
-            bannerAdView = null;
-        }
         releaseInterstitial();
         releaseRewarded();
         interstitialLoader = null;
