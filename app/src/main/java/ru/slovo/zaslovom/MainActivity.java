@@ -131,7 +131,7 @@ public class MainActivity extends Activity {
             if (availableWidthPx <= 0) availableWidthPx = metrics.widthPixels;
             final int widthDp = Math.round(availableWidthPx / metrics.density);
             final BannerAdSize adSize = BannerAdSize.sticky(this, widthDp);
-            final String bannerId = BuildConfig.DEBUG ? "demo-banner-yandex" : BANNER_ID;
+            final String bannerId = (0 != (getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE)) ? "demo-banner-yandex" : BANNER_ID;
             Log.i(TAG, "Loading banner. adUnitId=" + bannerId +
                     ", widthDp=" + widthDp + ", viewWidthPx=" + availableWidthPx);
             bannerContainer.setAdSize(adSize);
