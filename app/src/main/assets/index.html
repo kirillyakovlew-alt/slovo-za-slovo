@@ -463,7 +463,7 @@ showMenu();
  if(legalAccepted){
   const ads=adsStatus();
   if(ads==='accepted'&&window.AndroidAds&&typeof window.AndroidAds.initializeAds==='function')window.AndroidAds.initializeAds();
-  else if(!ads)openAdsDialog();
+  else openAdsDialog(); // No consent or previous refusal: ask again on every launch.
  }else{
   legalBackdrop.classList.add('show');
   document.body.style.overflow='hidden';
