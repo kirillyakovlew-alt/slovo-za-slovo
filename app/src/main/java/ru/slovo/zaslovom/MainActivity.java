@@ -206,6 +206,11 @@ public class MainActivity extends Activity {
 
     private class AdsBridge {
         @JavascriptInterface
+        public void closeApp() {
+            runOnUiThread(() -> finish());
+        }
+
+        @JavascriptInterface
         public void showInterstitial() {
             runOnUiThread(() -> {
                 if (!adsReady || interstitialAd == null) {
