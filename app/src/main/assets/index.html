@@ -120,6 +120,29 @@ main{min-height:0;overflow:hidden}.screen.active{min-height:0;overflow:hidden}.l
 #gameScreen .game-card>.game-bg-image{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;object-fit:cover!important;object-position:center center!important;display:block!important;z-index:0!important;pointer-events:none!important;border-radius:inherit}
 #gameScreen .game-card>:not(.game-bg-image){position:relative;z-index:1}
 </style>
+
+<style>
+/* First-launch legal notice */
+#legalBackdrop{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(25,20,43,.78);backdrop-filter:blur(7px)}
+#legalBackdrop.show{display:flex}
+#legalDialog{width:min(100%,520px);height:min(92dvh,780px);display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 22px 70px #100b24a6;text-align:left}
+#legalHeader{padding:18px 18px 12px;border-bottom:1px solid #eeeaf6}
+#legalHeader h2{font-size:20px;line-height:1.2;margin:0;color:#30264d}
+#legalHeader p{font-size:12px;color:#89839b;margin:6px 0 0}
+#legalContent{overflow-y:auto;overscroll-behavior:contain;padding:14px 18px;flex:1;color:#514b62;font-size:13px;line-height:1.48}
+#legalContent h3{font-size:14px;color:#40345f;margin:15px 0 5px}
+#legalContent p{margin:5px 0 9px}
+#legalContent ul{padding-left:19px;margin:5px 0 10px}
+#legalContent a{color:#6d59ce}
+#legalFooter{padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #eeeaf6;background:#fff}
+#legalCheck{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.35;color:#514b62;margin-bottom:10px}
+#legalCheck input{width:20px;height:20px;flex:0 0 20px;margin:0;accent-color:#7663d8}
+#legalButtons{display:flex;gap:9px}
+#legalButtons button{flex:1;border-radius:13px;padding:12px 8px;font-weight:850;font-size:14px}
+#legalContinue{background:linear-gradient(135deg,#8875e7,#6d59ce);color:white}
+#legalContinue:disabled{opacity:.4}
+#legalCancel{background:#f1eef7;color:#716a83}
+</style>
 </head>
 <body>
 <div class="app">
@@ -164,6 +187,52 @@ main{min-height:0;overflow:hidden}.screen.active{min-height:0;overflow:hidden}.l
 </div>
 <div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal"></div></div>
 <div class="toast" id="toast"></div>
+
+<div id="legalBackdrop" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+ <div id="legalDialog">
+  <div id="legalHeader"><h2 id="legalTitle">Перед началом игры</h2><p>Пожалуйста, ознакомьтесь с условиями использования и политикой конфиденциальности.</p></div>
+  <div id="legalContent">
+   <h3>Пользовательское соглашение</h3>
+   <p><b>Игра:</b> «Слово за словом». <b>Разработчик:</b> Яковлев Кирилл Алексеевич. <b>Контакт:</b> kirillyakovlew@gmail.com.</p>
+   <p>Используя игру, вы подтверждаете, что ознакомились с настоящими условиями. Если вы не согласны с ними, нажмите «Отмена» — приложение закроется.</p>
+   <h3>1. Использование игры</h3>
+   <p>Игра предназначена для развлечения: пользователь составляет слова, проходит уровни, получает подсказки и использует внутриигровые звёзды. Разрешается использовать приложение в личных некоммерческих целях. Запрещены вмешательство в программный код, обход игровых ограничений, эксплуатация ошибок и использование модифицированных версий для получения нечестного преимущества.</p>
+   <h3>2. Звёзды и игровые возможности</h3>
+   <p>Звёзды — условные игровые единицы, предназначенные только для использования внутри приложения. Они не являются деньгами, электронными денежными средствами или платёжным инструментом, не имеют денежной стоимости, не обмениваются на деньги и не предназначены для продажи или передачи другим лицам. Звёзды могут начисляться за игровые действия и после подтверждённого завершения просмотра рекламы с вознаграждением. Количество звёзд и стоимость подсказок могут изменяться в обновлениях игры.</p>
+   <h3>3. Реклама</h3>
+   <p>В игре показывается реклама стороннего поставщика — Яндекс Рекламной сети (Yandex Mobile Ads). Возможны баннеры, межстраничные объявления и добровольная реклама с вознаграждением. Просмотр рекламы с вознаграждением не обязателен; звёзды начисляются только после получения от рекламного SDK подтверждения о выдаче вознаграждения. Наличие и содержание объявлений зависят от доступности рекламы, региона и настроек рекламной сети. Рекламные материалы и сайты рекламодателей предоставляются третьими лицами.</p>
+   <h3>4. Сохранение прогресса</h3>
+   <p>Игровой прогресс, звёзды и настройки сохраняются локально на устройстве. В текущей версии нет регистрации учётной записи и синхронизации прогресса с сервером разработчика. Удаление приложения, очистка его данных, сброс устройства или неисправность памяти могут привести к потере прогресса. Разработчик не может гарантировать восстановление таких данных.</p>
+   <h3>5. Интеллектуальная собственность</h3>
+   <p>Программный код, оформление, тексты, графика и игровые материалы охраняются законодательством об интеллектуальной собственности. Пользователю предоставляется ограниченное право пользоваться игрой по её назначению. Копирование, распространение, изменение или коммерческое использование материалов без разрешения правообладателя не допускается, кроме случаев, разрешённых законом.</p>
+   <h3>6. Работа приложения и ответственность</h3>
+   <p>Разработчик стремится поддерживать работу игры, но не гарантирует её непрерывную и безошибочную работу на каждом устройстве. Возможны обновления, изменения игровых механик, временная недоступность и прекращение поддержки. Ничто в этих условиях не ограничивает права пользователя или ответственность, которые нельзя ограничить по применимому законодательству.</p>
+   <h3>7. Изменения условий</h3>
+   <p>Обновлённые условия могут вступать в силу после публикации в новой версии приложения. Если изменения существенно затрагивают согласие пользователя, приложение может запросить ознакомление повторно.</p>
+   <h3>Политика конфиденциальности</h3>
+   <h3>8. Кто отвечает за данные</h3>
+   <p>Ответственное лицо: Яковлев Кирилл Алексеевич. По вопросам конфиденциальности и обращениям, связанным с данными, пишите: <a href="mailto:kirillyakovlew@gmail.com">kirillyakovlew@gmail.com</a>.</p>
+   <h3>9. Какие сведения используются</h3>
+   <p>Игра не требует создания аккаунта и не запрашивает имя, телефон или адрес электронной почты. Игровой прогресс, количество звёзд и настройки хранятся локально в памяти приложения на устройстве. Разработчик не получает эти локальные сведения через собственный сервер.</p>
+   <p>Для показа рекламы в приложение встроен Yandex Mobile Ads SDK. При загрузке и показе объявлений Яндекс и его технологические партнёры могут автоматически получать и обрабатывать технические сведения, необходимые для предоставления рекламы, например IP-адрес, сведения об устройстве и приложении, рекламный идентификатор (если он доступен), сведения о запросах, показах и взаимодействии с рекламой. Конкретный состав данных и сроки их хранения определяются поставщиком рекламного сервиса и настройками устройства.</p>
+   <h3>10. Для чего используются сведения</h3>
+   <p>Технические и рекламные сведения могут использоваться поставщиком рекламы для доставки объявлений, ограничения частоты показов, измерения эффективности, предотвращения мошенничества и соблюдения требований законодательства. Разработчик не использует их для создания собственного профиля пользователя.</p>
+   <h3>11. Передача третьим лицам</h3>
+   <p>Для работы рекламных функций сведения могут передаваться Яндексу и его партнёрам в соответствии с их документами и правилами. Разработчик не продаёт персональные данные пользователей. Обработка данных рекламным поставщиком регулируется его собственной политикой конфиденциальности: <a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener">Политика конфиденциальности Яндекса</a> и <a href="https://yandex.ru/legal/partner/" target="_blank" rel="noopener">условия для рекламных партнёров</a>.</p>
+   <h3>12. Хранение и удаление</h3>
+   <p>Локальные игровые данные можно удалить, очистив данные приложения или удалив его с устройства. Для обращения по вопросам данных рекламного SDK пользователь может написать разработчику по указанному адресу; при этом сведения, которые обрабатываются непосредственно Яндексом, могут потребовать обращения к Яндексу в соответствии с его политикой и процедурами.</p>
+   <h3>13. Защита несовершеннолетних</h3>
+   <p>Игра не предназначена для сбора сведений о детях и не запрашивает у них контактные данные. Родители или законные представители могут направлять вопросы по указанному адресу электронной почты.</p>
+   <h3>14. Обновление политики</h3>
+   <p>Политика может обновляться при изменении приложения, рекламных сервисов или применимых требований. Актуальная редакция будет показываться в приложении при первом запуске после соответствующего обновления.</p>
+   <p><b>Разработчик:</b> Яковлев Кирилл Алексеевич<br><b>Электронная почта:</b> kirillyakovlew@gmail.com</p>
+  </div>
+  <div id="legalFooter">
+   <label id="legalCheck"><input type="checkbox" id="legalAccepted"><span>Я ознакомился(лась) с пользовательским соглашением и политикой конфиденциальности и принимаю их условия.</span></label>
+   <div id="legalButtons"><button id="legalCancel" type="button">Отмена</button><button id="legalContinue" type="button" disabled>Продолжить</button></div>
+  </div>
+ </div>
+</div>
 <script>
 const NATURE_BACKGROUNDS=['coast.jpg','forest.jpg','lake.jpg','meadow.jpg','pond.jpg','stream.jpg','nature_01.jpg','nature_02.jpg','nature_03.jpg','nature_04.jpg','nature_05.jpg','nature_06.jpg','nature_07.jpg','nature_08.jpg','nature_09.jpg','nature_10.jpg','nature_11.jpg','nature_12.jpg','nature_13.jpg','nature_14.jpg'];
 let activeNatureBackground=null;
@@ -327,8 +396,31 @@ $('menuBtn').onclick=showMenu;
 $('hintBtn').onclick=hint;$('shuffleBtn').onclick=()=>{const box=$('letters'),oldButtons=[...box.querySelectorAll('.letter')],oldRects=oldButtons.map(b=>b.getBoundingClientRect()),oldChars=oldButtons.map(b=>b.textContent),newOrder=shuffle([...levelData()[0]]);letterOrder=newOrder;clearEntry();const buttons=[...box.querySelectorAll('.letter')],used=new Set();buttons.forEach((b,i)=>{const match=oldButtons.findIndex((old,j)=>!used.has(j)&&oldChars[j]===newOrder[i]);if(match<0)return;used.add(match);const from=oldRects[match],to=b.getBoundingClientRect(),dx=from.left+from.width/2-(to.left+to.width/2),dy=from.top+from.height/2-(to.top+to.height/2),arcX=(i%2?1:-1)*(13+(i%3)*3),arcY=(i%2?-1:1)*(11+(i%4)*2);b.animate([{transform:'translate(-50%,-50%) translate('+dx+'px,'+dy+'px) rotateY(0deg) scale(1)'},{transform:'translate(-50%,-50%) translate('+(dx*.48+arcX)+'px,'+(dy*.48+arcY)+'px) rotateY(180deg) scale(.88)'},{transform:'translate(-50%,-50%) translate(0,0) rotateY(360deg) scale(1)'}],{duration:680,delay:i*28,easing:'cubic-bezier(.22,.75,.25,1)',fill:'both'});});box.animate([{filter:'brightness(1)'},{filter:'brightness(1.12)'},{filter:'brightness(1)'}],{duration:520,easing:'ease-out'});};$('mapBtn').onclick=showMap;$('backBtn').onclick=showMenu;$('restartBtn').onclick=()=>{openModal(`<div class="modal-emoji">↻</div><h2>Начать уровень заново?</h2><p>Все найденные слова на этом уровне будут сброшены.</p><button class="action primary" id="restartYes">Да, начать заново</button><button class="secondary-link" id="restartNo">Отмена</button>`);$('restartYes').onclick=()=>{state.solved[state.level]=[];save();closeModal();clearEntry();render();};$('restartNo').onclick=closeModal;};$('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))closeModal();});
 // Initial validation: every target must be constructible from its source letters.
 for(const [base,words] of LEVELS){const counts=s=>[...normalize(s)].reduce((m,c)=>(m[c]=(m[c]||0)+1,m),{});const b=counts(base);for(const w of words){const c=counts(w);if(Object.keys(c).some(k=>(c[k]||0)>(b[k]||0)))console.warn('Invalid level word',base,w);}}
+
 showMenu();
-// All ad formats are provided by the native Yandex Mobile Ads SDK in Android.
+(function(){
+ const version='2027-01-02';
+ const key='slovo-legal-consent-v'+version;
+ let accepted=false;
+ try{accepted=localStorage.getItem(key)==='accepted';}catch(e){}
+ const backdrop=$('legalBackdrop'), checkbox=$('legalAccepted'), proceed=$('legalContinue');
+ if(!accepted){
+  backdrop.classList.add('show');
+  document.body.style.overflow='hidden';
+ }
+ checkbox.addEventListener('change',()=>{proceed.disabled=!checkbox.checked;});
+ proceed.addEventListener('click',()=>{
+  if(!checkbox.checked)return;
+  try{localStorage.setItem(key,'accepted');}catch(e){}
+  backdrop.classList.remove('show');
+  document.body.style.overflow='';
+ });
+ $('legalCancel').addEventListener('click',()=>{
+  if(window.AndroidAds&&typeof window.AndroidAds.closeApp==='function')window.AndroidAds.closeApp();
+  else{window.close();document.body.innerHTML='<div style="padding:40px;text-align:center;font:16px system-ui">Вы отказались от условий использования. Закройте приложение.</div>';}
+ });
+})();
+ // All ad formats are provided by the native Yandex Mobile Ads SDK in Android.
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body></html>
