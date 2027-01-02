@@ -26,6 +26,7 @@ import com.yandex.mobile.ads.common.AdError;
 import com.yandex.mobile.ads.common.AdRequest;
 import com.yandex.mobile.ads.common.AdRequestError;
 import com.yandex.mobile.ads.common.ImpressionData;
+import com.yandex.mobile.ads.common.YandexAds;
 import com.yandex.mobile.ads.rewarded.Reward;
 import com.yandex.mobile.ads.rewarded.RewardedAd;
 import com.yandex.mobile.ads.rewarded.RewardedAdEventListener;
@@ -82,8 +83,9 @@ public class MainActivity extends Activity {
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
 
         bannerContainer = new FrameLayout(this);
+        bannerContainer.setVisibility(View.GONE);
         root.addView(bannerContainer, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, dp(56)));
+                LinearLayout.LayoutParams.MATCH_PARENT, 0));
         setContentView(root);
 
         if (savedInstanceState != null) {
@@ -96,6 +98,7 @@ public class MainActivity extends Activity {
 
     private void initializeYandexAds() {
         if (adsInitialized || isFinishing()) return;
+        YandexAds.setUserConsent(true);
         adsInitialized = true;
         interstitialLoader = new InterstitialAdLoader(this);
         rewardedLoader = new RewardedAdLoader(this);
@@ -213,6 +216,31 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void initializeAds() {
             runOnUiThread(() -> initializeYandexAds());
+        }
+
+        @JavascriptInterface
+        public void disableAds() {
+            runOnUiThread(() -> {
+                YandexAds.setUserConsent(false);
+                adsReady = false;
+                adsInitialized = false;
+                releaseInterstitial();
+                releaseRewarded();
+                interstitialLoader = null;
+                rewardedLoader = null;
+                if (bannerAdView != null) {
+                    bannerAdView.destroy();
+                    bannerAdView = null;
+                }
+                if (bannerContainer != null) {
+                    bannerContainer.removeAllViews();
+                    bannerContainer.setVisibility(View.GONE);
+                    ViewGroup.LayoutParams params = bannerContainer.getLayoutParams();
+                    params.height = 0;
+                    bannerContainer.setLayoutParams(params);
+                }
+                Log.i(TAG, "Advertising disabled following withdrawal or refusal of consent.");
+            });
         }
 
         @JavascriptInterface
