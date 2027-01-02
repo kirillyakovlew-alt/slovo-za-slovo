@@ -54,6 +54,7 @@ public class MainActivity extends Activity {
     private RewardedAdLoader rewardedLoader;
     private RewardedAd rewardedAd;
     private boolean adsReady = false;
+    private boolean adsInitialized = false;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -91,12 +92,11 @@ public class MainActivity extends Activity {
             webView.loadUrl("file:///android_asset/index.html");
         }
 
-        // Yandex Mobile Ads SDK 8 performs automatic initialization by default.
-        // Start loading ad formats after Activity creation.
-        initializeYandexAds();
     }
 
     private void initializeYandexAds() {
+        if (adsInitialized || isFinishing()) return;
+        adsInitialized = true;
         interstitialLoader = new InterstitialAdLoader(this);
         rewardedLoader = new RewardedAdLoader(this);
         adsReady = true;
@@ -208,6 +208,11 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void closeApp() {
             runOnUiThread(() -> finish());
+        }
+
+        @JavascriptInterface
+        public void initializeAds() {
+            runOnUiThread(() -> initializeYandexAds());
         }
 
         @JavascriptInterface
