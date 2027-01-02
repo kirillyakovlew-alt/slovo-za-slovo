@@ -100,6 +100,7 @@ public class MainActivity extends Activity {
         if (adsInitialized || isFinishing()) return;
         YandexAds.setUserConsent(true);
         YandexAds.setUserConsent(true);
+        YandexAds.setAppAdAnalyticsReporting(false);
         adsInitialized = true;
         if (bannerContainer != null) {
             bannerContainer.setVisibility(View.INVISIBLE);
