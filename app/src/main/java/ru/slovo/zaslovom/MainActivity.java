@@ -43,7 +43,7 @@ public class MainActivity extends Activity {
     private static final String TAG = "YandexAds";
 
     // Production Yandex ad unit IDs provided for this application.
-    private static final String BANNER_ID = "R-M-20780826-1";
+    private static final String BANNER_ID = "R-M-20780826-4";
     private static final String INTERSTITIAL_ID = "R-M-20780826-2";
     private static final String REWARDED_ID = "R-M-20780826-3";
 
