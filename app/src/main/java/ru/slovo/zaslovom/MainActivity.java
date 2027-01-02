@@ -147,7 +147,7 @@ public class MainActivity extends Activity {
             @Override public void onAdClicked() {
                 Log.i(TAG, "Banner ad clicked.");
             }
-            @Override public void onAdImpression(@Nullable ImpressionData impressionData) {
+            @Override public void onImpression(@Nullable ImpressionData impressionData) {
                 Log.i(TAG, "Banner ad impression recorded.");
             }
         });
