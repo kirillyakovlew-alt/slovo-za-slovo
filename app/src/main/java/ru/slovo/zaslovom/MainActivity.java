@@ -99,7 +99,14 @@ public class MainActivity extends Activity {
     private void initializeYandexAds() {
         if (adsInitialized || isFinishing()) return;
         YandexAds.setUserConsent(true);
+        YandexAds.setUserConsent(true);
         adsInitialized = true;
+        if (bannerContainer != null) {
+            bannerContainer.setVisibility(View.INVISIBLE);
+            ViewGroup.LayoutParams bannerParams = bannerContainer.getLayoutParams();
+            bannerParams.height = dp(56);
+            bannerContainer.setLayoutParams(bannerParams);
+        }
         interstitialLoader = new InterstitialAdLoader(this);
         rewardedLoader = new RewardedAdLoader(this);
         adsReady = true;
