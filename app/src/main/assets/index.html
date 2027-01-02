@@ -123,25 +123,26 @@ main{min-height:0;overflow:hidden}.screen.active{min-height:0;overflow:hidden}.l
 
 <style>
 /* First-launch legal notice */
-#legalBackdrop,#adsConsentBackdrop{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(25,20,43,.78);backdrop-filter:blur(7px)}
-#legalBackdrop.show,#adsConsentBackdrop.show{display:flex}
-#legalDialog,#adsConsentDialog{width:min(100%,520px);height:min(92dvh,780px);display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 22px 70px #100b24a6;text-align:left}
-#legalHeader,#adsConsentHeader{padding:18px 18px 12px;border-bottom:1px solid #eeeaf6}
-#legalHeader h2,#adsConsentHeader h2{font-size:20px;line-height:1.2;margin:0;color:#30264d}
-#legalHeader p,#adsConsentHeader p{font-size:12px;color:#89839b;margin:6px 0 0}
-#legalContent,#adsConsentContent{overflow-y:auto;overscroll-behavior:contain;padding:14px 18px;flex:1;color:#514b62;font-size:13px;line-height:1.48}
-#legalContent h3,#adsConsentContent h3{font-size:14px;color:#40345f;margin:15px 0 5px}
-#legalContent p,#adsConsentContent p{margin:5px 0 9px}
-#legalContent ul,#adsConsentContent ul{padding-left:19px;margin:5px 0 10px}
-#legalContent a,#adsConsentContent a{color:#6d59ce}
-#legalFooter,#adsConsentFooter{padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #eeeaf6;background:#fff}
-#legalCheck{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.35;color:#514b62;margin-bottom:10px}
-#legalCheck input{width:20px;height:20px;flex:0 0 20px;margin:0;accent-color:#7663d8}
-#legalButtons,#adsConsentButtons{display:flex;gap:9px}
-#legalButtons button,#adsConsentButtons button{flex:1;border-radius:13px;padding:12px 8px;font-weight:850;font-size:14px}
+#legalBackdrop{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(25,20,43,.78);backdrop-filter:blur(7px)}
+#legalBackdrop.show{display:flex}
+#legalDialog{width:min(100%,520px);height:min(92dvh,780px);display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 22px 70px #100b24a6;text-align:left}
+#legalHeader{padding:18px 18px 12px;border-bottom:1px solid #eeeaf6}
+#legalHeader h2{font-size:20px;line-height:1.2;margin:0;color:#30264d}
+#legalHeader p{font-size:12px;color:#89839b;margin:6px 0 0}
+#legalContent{overflow-y:auto;overscroll-behavior:contain;padding:14px 18px;flex:1;color:#514b62;font-size:13px;line-height:1.48}
+#legalContent h3{font-size:14px;color:#40345f;margin:15px 0 5px}
+#legalContent p{margin:5px 0 9px}
+#legalContent ul{padding-left:19px;margin:5px 0 10px}
+#legalContent a{color:#6d59ce}
+.legal-document-separator{height:1px;background:#ded8eb;margin:20px 0}
+#legalFooter{padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #eeeaf6;background:#fff}
+.legal-check{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.35;color:#514b62;margin-bottom:9px}
+.legal-check input{width:20px;height:20px;flex:0 0 20px;margin:0;accent-color:#7663d8}
+#legalButtons{display:flex;gap:9px}
+#legalButtons button{flex:1;border-radius:13px;padding:12px 8px;font-weight:850;font-size:14px}
 #legalContinue{background:linear-gradient(135deg,#8875e7,#6d59ce);color:white}
 #legalContinue:disabled{opacity:.4}
-#legalCancel,#adsConsentDecline{background:#f1eef7;color:#716a83}#adsConsentAccept{background:linear-gradient(135deg,#8875e7,#6d59ce);color:#fff}
+#legalCancel{background:#f1eef7;color:#716a83}
 </style>
 </head>
 <body>
@@ -190,8 +191,9 @@ main{min-height:0;overflow:hidden}.screen.active{min-height:0;overflow:hidden}.l
 
 <div id="legalBackdrop" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
  <div id="legalDialog">
-  <div id="legalHeader"><h2 id="legalTitle">Перед началом игры</h2><p>Пожалуйста, ознакомьтесь с условиями использования и политикой конфиденциальности.</p></div>
+  <div id="legalHeader"><h2 id="legalTitle">Условия использования и обработка данных</h2><p>Ознакомьтесь с обоими документами и подтвердите согласие внизу окна.</p></div>
   <div id="legalContent">
+
    <h3>Пользовательское соглашение</h3>
    <p>Настоящее соглашение определяет условия использования мобильного приложения «Слово за словом» (далее — «Приложение»). Использование Приложения допускается при условии принятия настоящего Соглашения и ознакомления с Политикой конфиденциальности.</p>
    <h3>1. Предмет и порядок использования</h3>
@@ -248,17 +250,10 @@ main{min-height:0;overflow:hidden}.screen.active{min-height:0;overflow:hidden}.l
    <p>Оператором в части обработки, осуществляемой разработчиком, является разработчик Приложения. Сведения о нём и контактные данные для обращений приведены в заключительном разделе.</p>
    <h3>20. Сведения о разработчике и контактные данные</h3>
    <p>Яковлев Кирилл Алексеевич, физическое лицо, применяющее специальный налоговый режим «Налог на профессиональный доход». Адрес для официальной корреспонденции: 143965, Российская Федерация, Московская область, г. Реутов, пр-т Юбилейный, д. 11, кв. 39. ИНН: 504107145610. Адрес электронной почты для обращений: <a href="mailto:kirillyakovlew@gmail.com">kirillyakovlew@gmail.com</a>.</p>
-  </div>
-  <div id="legalFooter">
-   <label id="legalCheck"><input type="checkbox" id="legalAccepted"><span>Я ознакомился(лась) с пользовательским соглашением и политикой конфиденциальности и принимаю их условия.</span></label>
-   <div id="legalButtons"><button id="legalCancel" type="button">Отмена</button><button id="legalContinue" type="button" disabled>Продолжить</button></div>
-  </div>
- </div>
-</div>
-<div id="adsConsentBackdrop" role="dialog" aria-modal="true" aria-labelledby="adsConsentTitle">
- <div id="adsConsentDialog">
-  <div id="adsConsentHeader"><h2 id="adsConsentTitle">Согласие на обработку персональных данных</h2><p>Показ рекламы является условием доступа к игровому функционалу. При отказе от согласия приложение закрывается.</p></div>
-  <div id="adsConsentContent">
+  
+   <div class="legal-document-separator"></div>
+   <h3>Согласие на обработку персональных данных</h3>
+
    <h3>Согласие на обработку персональных данных для рекламных функций</h3>
    <p>Настоящее согласие является самостоятельным документом и оформляется отдельно от Пользовательского соглашения. Показ рекламы является условием предоставления доступа к игровому функционалу. При отказе от согласия приложение закрывается. При отзыве согласия рекламные функции отключаются, после чего приложение закрывается.</p>
    <p>Я даю Яковлеву Кириллу Алексеевичу, разработчику Приложения «Слово за словом», согласие на обработку посредством интегрированного Yandex Mobile Ads SDK и передачу Обществу с ограниченной ответственностью «ЯНДЕКС» (ООО «ЯНДЕКС», ОГРН 1027700229193, ИНН 7736207543, адрес: 119021, Российская Федерация, г. Москва, ул. Льва Толстого, д. 16) следующих сведений, которые могут относиться ко мне как к пользователю Приложения:</p>
@@ -269,8 +264,13 @@ main{min-height:0;overflow:hidden}.screen.active{min-height:0;overflow:hidden}.l
    <p><b>Срок действия:</b> согласие действует до его отзыва либо до прекращения использования соответствующих рекламных функций. Отзыв можно направить разработчику по адресу электронной почты, указанному в заключительном разделе Политики конфиденциальности, либо выбрать пункт «Настройки конфиденциальности» в главном меню Приложения. После отзыва загрузка новых рекламных материалов отключается. Данные, уже переданные ООО «ЯНДЕКС», обрабатываются и удаляются в порядке и сроки, определяемые ООО «ЯНДЕКС» и применимым законодательством; для реализации прав в отношении такой обработки пользователь может обратиться непосредственно в ООО «ЯНДЕКС».</p>
    <p>Мне разъяснено, что отказ от настоящего согласия не препятствует использованию основных игровых функций Приложения. Согласие подтверждается нажатием отдельной кнопки «Согласен на обработку данных для рекламы». Сведения о выбранном решении и времени его фиксации сохраняются локально на устройстве и не передаются разработчику на сервер.</p>
    <p><b>Разработчик и оператор в части обработки, осуществляемой разработчиком:</b> Яковлев Кирилл Алексеевич, физическое лицо, применяющее специальный налоговый режим «Налог на профессиональный доход». Адрес для официальной корреспонденции: 143965, Российская Федерация, Московская область, г. Реутов, пр-т Юбилейный, д. 11, кв. 39. ИНН: 504107145610. Электронная почта: <a href="mailto:kirillyakovlew@gmail.com">kirillyakovlew@gmail.com</a>.</p>
+  
   </div>
-  <div id="adsConsentFooter"><div id="adsConsentButtons"><button id="adsConsentDecline" type="button">Не согласен — без рекламы</button><button id="adsConsentAccept" type="button">Согласен на обработку данных для рекламы</button></div></div>
+  <div id="legalFooter">
+   <label class="legal-check"><input type="checkbox" id="legalAccepted"><span>Я прочитал(а) и согласен(на) с Пользовательским соглашением.</span></label>
+   <label class="legal-check"><input type="checkbox" id="adsAccepted"><span>Я прочитал(а) и согласен(на) на обработку персональных данных.</span></label>
+   <div id="legalButtons"><button id="legalCancel" type="button">Отказаться и закрыть</button><button id="legalContinue" type="button" disabled>Продолжить</button></div>
+  </div>
  </div>
 </div>
 <script>
@@ -439,50 +439,48 @@ for(const [base,words] of LEVELS){const counts=s=>[...normalize(s)].reduce((m,c)
 
 showMenu();
 (function(){
- const version='2027-01-02-r6';
+ const version='2027-01-02-r7';
  const legalKey='slovo-legal-consent-v'+version;
- const adsKey='slovo-ads-consent-v4';
- const legalBackdrop=$('legalBackdrop'), legalCheckbox=$('legalAccepted'), legalProceed=$('legalContinue');
- const adsBackdrop=$('adsConsentBackdrop');
- const adsAccept=$('adsConsentAccept'), adsDecline=$('adsConsentDecline');
+ const adsKey='slovo-ads-consent-v5';
+ const backdrop=$('legalBackdrop');
+ const legalCheckbox=$('legalAccepted'), adsCheckbox=$('adsAccepted'), proceed=$('legalContinue');
  const adsStatus=()=>{try{return localStorage.getItem(adsKey)||'';}catch(e){return '';}};
- const closeAdsDialog=()=>{adsBackdrop.classList.remove('show');document.body.style.overflow='';};
- const openAdsDialog=()=>{adsBackdrop.classList.add('show');document.body.style.overflow='hidden';};
- const applyAdsChoice=(accepted)=>{
-  try{localStorage.setItem(adsKey,accepted?'accepted':'declined');localStorage.setItem(adsKey+'-date',new Date().toISOString());}catch(e){}
-  if(window.AndroidAds){
-   if(accepted&&typeof window.AndroidAds.initializeAds==='function')window.AndroidAds.initializeAds();
-   if(!accepted&&typeof window.AndroidAds.disableAds==='function')window.AndroidAds.disableAds();
-  }
-  closeAdsDialog();
-  if(!accepted&&window.AndroidAds&&typeof window.AndroidAds.closeApp==='function')window.AndroidAds.closeApp();
-  else if(!accepted){document.body.innerHTML='<div style="padding:40px;text-align:center;font:16px system-ui">Для использования игры необходимо согласие на обработку данных для показа рекламы. Приложение закрывается.</div>';setTimeout(()=>window.close(),100);}
+ const openConsent=()=>{
+  let legalOk=false, adsOk=false;
+  try{legalOk=localStorage.getItem(legalKey)==='accepted';adsOk=localStorage.getItem(adsKey)==='accepted';}catch(e){}
+  legalCheckbox.checked=legalOk;adsCheckbox.checked=adsOk;
+  proceed.disabled=!(legalCheckbox.checked&&adsCheckbox.checked);
+  backdrop.classList.add('show');document.body.style.overflow='hidden';
  };
- let legalAccepted=false;
- try{legalAccepted=localStorage.getItem(legalKey)==='accepted';}catch(e){}
- if(legalAccepted){
-  const ads=adsStatus();
-  if(ads==='accepted'&&window.AndroidAds&&typeof window.AndroidAds.initializeAds==='function')window.AndroidAds.initializeAds();
-  else openAdsDialog(); // No consent or previous refusal: ask again on every launch.
- }else{
-  legalBackdrop.classList.add('show');
-  document.body.style.overflow='hidden';
- }
- legalCheckbox.addEventListener('change',()=>{legalProceed.disabled=!legalCheckbox.checked;});
- legalProceed.addEventListener('click',()=>{
-  if(!legalCheckbox.checked)return;
-  try{localStorage.setItem(legalKey,'accepted');localStorage.setItem(legalKey+'-date',new Date().toISOString());}catch(e){}
-  legalBackdrop.classList.remove('show');
-  openAdsDialog();
- });
- $('legalCancel').addEventListener('click',()=>{
+ const closeConsent=()=>{backdrop.classList.remove('show');document.body.style.overflow='';};
+ const declineAndClose=()=>{
+  try{localStorage.setItem(adsKey,'declined');localStorage.setItem(adsKey+'-date',new Date().toISOString());}catch(e){}
+  if(window.AndroidAds&&typeof window.AndroidAds.disableAds==='function')window.AndroidAds.disableAds();
+  closeConsent();
   if(window.AndroidAds&&typeof window.AndroidAds.closeApp==='function')window.AndroidAds.closeApp();
-  else{window.close();document.body.innerHTML='<div style="padding:40px;text-align:center;font:16px system-ui">Использование Приложения невозможно без принятия Пользовательского соглашения.</div>';}
+  else{document.body.innerHTML='<div style="padding:40px;text-align:center;font:16px system-ui">Для использования игры необходимо принять оба документа. Приложение закрывается.</div>';setTimeout(()=>window.close(),100);}
+ };
+ const updateProceed=()=>{proceed.disabled=!(legalCheckbox.checked&&adsCheckbox.checked);};
+ const legalOk=(()=>{try{return localStorage.getItem(legalKey)==='accepted';}catch(e){return false;}})();
+ const adsOk=adsStatus()==='accepted';
+ if(legalOk&&adsOk){
+  if(window.AndroidAds&&typeof window.AndroidAds.initializeAds==='function')window.AndroidAds.initializeAds();
+ }else openConsent();
+ legalCheckbox.addEventListener('change',updateProceed);
+ adsCheckbox.addEventListener('change',updateProceed);
+ proceed.addEventListener('click',()=>{
+  if(!legalCheckbox.checked||!adsCheckbox.checked)return;
+  try{
+   const now=new Date().toISOString();
+   localStorage.setItem(legalKey,'accepted');localStorage.setItem(legalKey+'-date',now);
+   localStorage.setItem(adsKey,'accepted');localStorage.setItem(adsKey+'-date',now);
+  }catch(e){}
+  closeConsent();
+  if(window.AndroidAds&&typeof window.AndroidAds.initializeAds==='function')window.AndroidAds.initializeAds();
  });
- adsAccept.addEventListener('click',()=>applyAdsChoice(true));
- adsDecline.addEventListener('click',()=>applyAdsChoice(false));
+ $('legalCancel').addEventListener('click',declineAndClose);
  const privacySettings=$('privacySettingsBtn');
- if(privacySettings)privacySettings.addEventListener('click',openAdsDialog);
+ if(privacySettings)privacySettings.addEventListener('click',openConsent);
 })();
  // All ad formats are provided by the native Yandex Mobile Ads SDK in Android.
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
